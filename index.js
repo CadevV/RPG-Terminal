@@ -3,6 +3,7 @@ import { selectClass } from "./game/classe.js";
 import { classes } from "./data/classes.js";
 import { exibirPlayer } from "./ui/player.js";
 import { montarPersonagem } from "./game/player.js";
+import { db } from "./database/connection.js";
 
 const input = readline.createInterface({
   input: process.stdin,
@@ -10,8 +11,8 @@ const input = readline.createInterface({
 });
 
 const name = await input.question("Digite o Nome: ");
-let classe
-let infoClass
+let classe;
+let infoClass;
 
 while (true) {
   console.log(`Biblioteca de classe: [${classes.map((el) => el.nome)}]`);
@@ -20,13 +21,14 @@ while (true) {
 
   infoClass = selectClass(classe);
 
-  if(infoClass){
-    break
+  if (infoClass) {
+    break;
   }
-  console.log("Classe Invalida")
+  console.log("Classe Invalida");
 }
 
-montarPersonagem(name, infoClass)
-exibirPlayer(name, infoClass)
+montarPersonagem(name, infoClass);
+exibirPlayer(name, infoClass);
 
 input.close();
+db.close();
