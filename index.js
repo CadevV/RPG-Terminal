@@ -2,6 +2,7 @@ import readline from "node:readline/promises";
 import { selectClass } from "./game/classe.js";
 import { classes } from "./data/classes.js";
 import { exibirPlayer } from "./ui/player.js";
+import { montarPersonagem } from "./game/player.js";
 
 const input = readline.createInterface({
   input: process.stdin,
@@ -25,6 +26,7 @@ while (true) {
   console.log("Classe Invalida")
 }
 
+montarPersonagem(name, infoClass)
 exibirPlayer(name, infoClass)
 
 input.close();
