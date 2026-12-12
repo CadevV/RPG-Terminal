@@ -10,9 +10,9 @@ db.exec(`
 `)
 */
 
-/*
+
 db.exec(`
-    CREATE TABLE tbPerson(
+    CREATE TABLE IF NOT EXISTS tbPerson(
         id INTEGER PRIMARY KEY,
         nome TEXT NOT NULL,
         classe TEXT NOT NULL,
@@ -20,4 +20,3 @@ db.exec(`
         dano NUMBER NOT NULL
     )    
 `) 
-*/
