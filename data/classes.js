@@ -1,0 +1,1 @@
+export const classes = [{nome: "guerreiro", life: 20, dmg: 5}, {nome: "mago", life: 10, dmg: 5}]
