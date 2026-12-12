@@ -1,6 +1,7 @@
 import readline from "node:readline/promises";
-import { exibirInfo, selectClass } from "./game/classe.js";
+import { selectClass } from "./game/classe.js";
 import { classes } from "./data/classes.js";
+import { exibir } from "./style/player.js";
 
 const input = readline.createInterface({
   input: process.stdin,
@@ -24,7 +25,6 @@ while (true) {
   console.log("Classe Invalida")
 }
 
-console.log(name);
-exibirInfo(classe)
+exibir(name, infoClass)
 
 input.close();
