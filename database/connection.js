@@ -4,11 +4,12 @@ export const db = new DatabaseSync(
     new URL("./rpg.db", import.meta.url)
 )
 
-/* 
+/*
 db.exec(`
     DROP TABLE tbPerson    
 `)
 */
+
 
 
 db.exec(`

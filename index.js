@@ -1,34 +1,27 @@
 import readline from "node:readline/promises";
-import { selectClass } from "./game/classe.js";
-import { classes } from "./data/classes.js";
-import { exibirPlayer } from "./ui/player.js";
-import { montarPersonagem } from "./game/player.js";
-import { db } from "./database/connection.js";
+import { createPerson } from "./ui/interfaces/createPerson.js";
 
 const input = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
 });
 
-const name = await input.question("Digite o Nome: ");
-let classe;
-let infoClass;
+console.log(`${`=`.repeat(10)} INICIO ${`=`.repeat(10)} `);
 
-while (true) {
-  console.log(`Biblioteca de classe: [${classes.map((el) => el.nome)}]`);
+console.log("[1 - Criar Personagem, 2 - Continuar Campanha 3 - Sair]");
 
-  classe = await input.question("Entre Com a Classe: ");
+const page = await input.question("Qual Pagina Deseja Acessar?: ");
 
-  infoClass = selectClass(classe);
-
-  if (infoClass) {
-    break;
-  }
-  console.log("Classe Invalida");
-}
-
-montarPersonagem(name, infoClass);
-exibirPlayer(name, infoClass);
+console.log(`${`=`.repeat(28)}`);
 
 input.close();
-db.close();
+
+if (page === "1") {
+  await createPerson();
+} else if (page === "2") {
+  console.log("Continuar Campanha");
+} else if (page === "3") {
+  console.log("Saiu");
+} else {
+  console.log("Pagina Invalida");
+}
