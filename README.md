@@ -1,12 +1,12 @@
-## RPG DE TERMINAL
+# RPG DE TERMINAL
 Um simples RPG de terminal focado na criação de personagem feito para treinar conceitos de SQL lite
 
-## FUNCIONALIDADES
--Criar Personagem
--Carregar Jogo Salvo
+# FUNCIONALIDADES
+-Criar Personagem <br />
+-Carregar Jogo Salvo <br />
 -Combate
 
-# Classes
+## Classes
 
 ```
 MAGO (MAIS FORTE ATUAL)
@@ -14,7 +14,7 @@ LADINO
 GUERREIRO
 ```
 
-# Monstros
+## Monstros
 
 ```
 CICLOPE (MAIS FORTE ATUAL)
@@ -22,21 +22,21 @@ OGRO
 GOBLIN
 ```
 
-## AVISOS
+# AVISOS
 
-# VERSÂO
+## VERSÂO
 Esta e uma MVP logo nao tem todas as funcionalidades planejadas porem já esta com as Features core
 
-# BALANCEAMENTO
+## BALANCEAMENTO
 Esta bem desbalanceado por enquanto pois o foco era fazer um RPG funcional em futuras versões balenceamento sera ajustado
 
-## REQUISITOS
+# REQUISITOS
 
 ```
 NODE v24 ou ATUAL
 ```
 
-## INSTALAÇÂO
+# INSTALAÇÂO
 
 ```
 git clone https://github.com/CadevV/RPG-Terminal
@@ -45,5 +45,5 @@ ou
 Executar o Iniciar.bat
 ```
 
-## DESENVOLVIMENTO
+### DESENVOLVIMENTO
 Feito por CADEVV
