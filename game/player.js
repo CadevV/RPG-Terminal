@@ -1,9 +1,49 @@
 import { db } from "../database/connection.js";
 
-export function montarPersonagem(nome, classe) {
-    const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, dano) VALUES (?, ?, ?, ?)
-    `)
+export const personActive = {
+  id: null,
+  nome: "",
+  classe: "",
+  vida: 0,
+  dano: 0,
+};
 
-    query.run(nome, classe.nome, classe.life, classe.dmg)
+export function montarPersonagem(nome, classe) {
+  personActive.id = null;
+  ((personActive.nome = nome), (personActive.classe = classe.nome));
+  ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
+}
+
+export function saveDatabase() {
+  const update = db.prepare(`
+        UPDATE tbPerson 
+        SET 
+            nome = ?,
+            classe = ?,
+            vida = ?,
+            dano = ?
+        WHERE id = ?
+    `);
+
+  const infoUp = update.run(
+    personActive.nome,
+    personActive.classe,
+    personActive.vida,
+    personActive.dano,
+    personActive.id,
+  );
+
+  if (infoUp.changes <= 0) {
+    const query = db.prepare(`
+        INSERT INTO tbPerson (nome, classe, vida, dano) VALUES (?, ?, ?, ?) RETURNING id
+    `);
+    const result = query.get(
+      personActive.nome,
+      personActive.classe,
+      personActive.vida,
+      personActive.dano,
+    );
+
+    personActive.id = result.id;
+  }
 }

@@ -1,6 +1,9 @@
 import readline from "node:readline/promises";
 import { createPerson } from "./ui/interfaces/createPerson.js";
 import { db } from "./database/connection.js";
+import { continuePerson } from "./ui/interfaces/continuePerson.js";
+
+console.clear();
 
 const input = readline.createInterface({
   input: process.stdin,
@@ -23,8 +26,10 @@ while (true) {
     break;
   } else if (page === "2") {
     console.log("Entrando...");
-    console.log("Continuar Campanha");
-    break;
+    const result = await continuePerson(input);
+    if (result) {
+      break;
+    }
   } else if (page === "3") {
     console.log("Saindo...");
     process.exit(0);
