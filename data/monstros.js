@@ -1,5 +1,5 @@
 export const monstros = [
-  { nome: "Goblin", life: 7, dmg: 3 },
-  { nome: "Ogro", life: 30, dmg: 8 },
-  { nome: "Ciclope", life: 50, dmg: 10}
+  { nome: "Goblin", vida: 7, dano: 3 },
+  { nome: "Ogro", vida: 30, dano: 8 },
+  { nome: "Ciclope", vida: 50, dano: 10}
 ];

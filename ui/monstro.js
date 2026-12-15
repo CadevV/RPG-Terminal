@@ -1,0 +1,9 @@
+export function exibirMonstro(monstro){
+    console.log(`${"=".repeat(10)}INFOS MONSTRO${"=".repeat(10)}`)
+
+    console.log(`Nome: ${monstro.nome}`);
+    console.log(`Vida: ${monstro.vida}`)
+    console.log(`Dano: ${monstro.dano}`)
+
+    console.log(`${"=".repeat(33)}`)
+}

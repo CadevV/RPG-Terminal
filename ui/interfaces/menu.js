@@ -1,14 +1,15 @@
 import { saveDatabase } from "../../game/player.js";
+import { combate } from "./combate.js";
 
 const pages = [
   {
     nome: "Batalhar",
     id: 1,
-    action: () => console.log("Batalha"),
+    action: combate,
     break: true,
   },
   { nome: "Salvar", id: 2, action: saveDatabase, break: false },
-  { nome: "Sair", id: 3, action: process.exit, break: true },
+  { nome: "Sair", id: 3, action: console.log("Saindo..."), break: true },
 ];
 
 export async function menu(input) {
