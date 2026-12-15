@@ -3,7 +3,12 @@ import { personActive } from "../../game/player.js"
 import { exibirMonstro } from "../monstro.js"
 import { exibirPlayer } from "../player.js"
 
-export async function combate() {
+export async function combate() { 
+    if(personActive.vida <= 0){
+        console.log("Personagem Morto")
+        return
+    }
+
     const monstro = selectMonster()
     console.log(`Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`)
 

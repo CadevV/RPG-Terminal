@@ -6,20 +6,19 @@ const pages = [
     nome: "Batalhar",
     id: 1,
     action: combate,
-    break: true,
+    break: false,
   },
   { nome: "Salvar", id: 2, action: saveDatabase, break: false },
-  { nome: "Sair", id: 3, action: console.log("Saindo..."), break: true },
+  { nome: "Sair", id: 3, action: () => console.log("Saindo..."), break: true },
 ];
 
 export async function menu(input) {
   console.log(`${"=".repeat(10)}RPG${"=".repeat(10)}`);
-
-  console.log("OPCOES");
-
-  pages.map((el) => console.log(`[${el.id}] - ${el.nome}`));
-
   while (true) {
+    console.log("OPCOES");
+
+    pages.map((el) => console.log(`[${el.id}] - ${el.nome}`));
+
     const page = await input.question("Selecione: ");
     const selected = pages.find((el) => el.id === Number(page));
     if (selected) {
