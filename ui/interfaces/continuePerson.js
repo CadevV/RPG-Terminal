@@ -1,6 +1,7 @@
 import { db } from "../../database/connection.js";
-import { montarPersonagem } from "../../game/player.js";
+import { carregarPersonagem, montarPersonagem } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
+import { exibirPlayer } from "../player.js";
 
 export async function continuePerson(input) {
   const verify = db.prepare(
@@ -8,6 +9,8 @@ export async function continuePerson(input) {
     SELECT * FROM tbPerson    
 `,
   );
+
+  console.log(`${"=".repeat(10)}SAVES${"=".repeat(10)}`);
 
   if (verify.all().length <= 0) {
     exibirErro("Inexistente", "Nenhum Personagem Encontrada");
@@ -17,27 +20,34 @@ export async function continuePerson(input) {
   const info = verify.all();
   console.log("Saves");
 
-  console.log("[-1] - SAIR")
   info.map((el) => console.log(`[${el.id}] - Nome: ${el.nome}`));
+  console.log("[-1] - SAIR");
 
   while (true) {
     const save = await input.question(
       "Selecione um Save Para continuar ou Escolha Sair: ",
     );
 
-    if(save == "-1"){
-        return false
+    if (save == "-1") {
+      return false;
     }
 
     const select = info.find((el) => el.id === Number(save));
 
     if (select) {
-      montarPersonagem(select.nome, select.classe);
+      const classe = {
+        nome: select.classe,
+        life: select.vida,
+        dmg: select.dano,
+      };
+
+      carregarPersonagem(select)
+      exibirPlayer(select.nome, classe);
       break;
     } else {
       exibirErro("Inexistente", "Save Nao encontrado");
+      console.log("=".repeat(25));
     }
   }
-
   return true;
 }

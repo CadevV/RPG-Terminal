@@ -14,6 +14,10 @@ export function montarPersonagem(nome, classe) {
   ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
 }
 
+export function carregarPersonagem(person) {
+    Object.assign(personActive, person)
+}
+
 export function saveDatabase() {
   const update = db.prepare(`
         UPDATE tbPerson 
