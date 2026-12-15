@@ -2,6 +2,7 @@ import readline from "node:readline/promises";
 import { createPerson } from "./ui/interfaces/createPerson.js";
 import { db } from "./database/connection.js";
 import { continuePerson } from "./ui/interfaces/continuePerson.js";
+import { menu } from "./ui/interfaces/menu.js";
 
 console.clear();
 
@@ -37,6 +38,8 @@ while (true) {
     console.log("Pagina Invalida");
   }
 }
+
+await menu(input)
 
 input.close();
 db.close();

@@ -1,0 +1,36 @@
+import { saveDatabase } from "../../game/player.js";
+
+const pages = [
+  {
+    nome: "Batalhar",
+    id: 1,
+    action: () => console.log("Batalha"),
+    break: true,
+  },
+  { nome: "Salvar", id: 2, action: saveDatabase, break: false },
+  { nome: "Sair", id: 3, action: process.exit, break: true },
+];
+
+export async function menu(input) {
+  console.log(`${"=".repeat(10)}RPG${"=".repeat(10)}`);
+
+  console.log("OPCOES");
+
+  pages.map((el) => console.log(`[${el.id}] - ${el.nome}`));
+
+  while (true) {
+    const page = await input.question("Selecione: ");
+    const selected = pages.find((el) => el.id === Number(page));
+    if (selected) {
+      await selected.action();
+
+      if (selected.break) {
+        break;
+      }
+    } else {
+      console.log("Opção inválida! Tente novamente");
+    }
+  }
+
+  console.log("=".repeat(23));
+}

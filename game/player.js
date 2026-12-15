@@ -50,4 +50,6 @@ export function saveDatabase() {
 
     personActive.id = result.id;
   }
+
+  console.log("Personagem Salvo")
 }
