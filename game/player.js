@@ -5,6 +5,7 @@ export const personActive = {
   nome: "",
   classe: "",
   vida: 0,
+  vidaMax: 0,
   dano: 0,
 };
 
@@ -12,6 +13,7 @@ export function montarPersonagem(nome, classe) {
   personActive.id = null;
   ((personActive.nome = nome), (personActive.classe = classe.nome));
   ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
+  personActive.vidaMax = classe.lifeMax
 }
 
 export function carregarPersonagem(person) {

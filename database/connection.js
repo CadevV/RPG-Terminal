@@ -10,8 +10,6 @@ db.exec(`
 `)
 */
 
-
-
 db.exec(`
     CREATE TABLE IF NOT EXISTS tbPerson(
         id INTEGER PRIMARY KEY,
@@ -20,4 +18,4 @@ db.exec(`
         vida NUMBER NOT NULL,
         dano NUMBER NOT NULL
     )    
-`) 
+`)
