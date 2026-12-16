@@ -27,6 +27,7 @@ export function saveDatabase() {
             nome = ?,
             classe = ?,
             vida = ?,
+            vidaMax = ?,
             dano = ?
         WHERE id = ?
     `);
@@ -35,18 +36,20 @@ export function saveDatabase() {
     personActive.nome,
     personActive.classe,
     personActive.vida,
+    personActive.vidaMax,
     personActive.dano,
     personActive.id,
   );
 
   if (infoUp.changes <= 0) {
     const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, dano) VALUES (?, ?, ?, ?) RETURNING id
+        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano) VALUES (?, ?, ?, ?, ?) RETURNING id
     `);
     const result = query.get(
       personActive.nome,
       personActive.classe,
       personActive.vida,
+      personActive.vidaMax,
       personActive.dano,
     );
 

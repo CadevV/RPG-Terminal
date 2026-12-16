@@ -38,6 +38,7 @@ export async function continuePerson(input) {
       const classe = {
         nome: select.classe,
         life: select.vida,
+        lifeMax: select.vidaMax,
         dmg: select.dano,
       };
 
