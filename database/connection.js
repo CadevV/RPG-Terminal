@@ -16,6 +16,7 @@ db.exec(`
         nome TEXT NOT NULL,
         classe TEXT NOT NULL,
         vida NUMBER NOT NULL,
+        vidaMax NUMBER NOT NULL,
         dano NUMBER NOT NULL
     )    
 `)
