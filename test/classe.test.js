@@ -6,18 +6,28 @@ describe("selectClass", () => {
   it("Deve Receber o nome da classe e Retornar as informações", () => {
     const result = selectClass("guerreiro");
 
-    assert.deepEqual(result, { nome: "Guerreiro", life: 20, dmg: 5 });
+    assert.deepEqual(result, {
+      nome: "Guerreiro",
+      life: 20,
+      lifeMax: 20,
+      dmg: 5,
+    });
   });
 
-  it("Deve Receber a entrada do nome com espaços e tamanhos diversos e identificar corretamente", ()=>{
+  it("Deve Receber a entrada do nome com espaços e tamanhos diversos e identificar corretamente", () => {
     const result = selectClass(" GueRreIrO ");
 
-    assert.deepEqual(result, { nome: "Guerreiro", life: 20, dmg: 5 });
-  })
+    assert.deepEqual(result, {
+      nome: "Guerreiro",
+      life: 20,
+      lifeMax: 20,
+      dmg: 5,
+    });
+  });
 
-  it("Deve Receber algo invalido e retornar Indefinido", ()=>{
+  it("Deve Receber algo invalido e retornar Indefinido", () => {
     const result = selectClass("batata");
 
-    assert.equal(result, undefined)
-  })
+    assert.equal(result, undefined);
+  });
 });
