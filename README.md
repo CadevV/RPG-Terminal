@@ -30,20 +30,35 @@ Esta e uma MVP logo nao tem todas as funcionalidades planejadas porem já esta c
 ## BALANCEAMENTO
 Esta bem desbalanceado por enquanto pois o foco era fazer um RPG funcional em futuras versões balenceamento sera ajustado
 
-# REQUISITOS
+## Requisitos
 
-```
-NODE v24 ou ATUAL
+- Node.js 24 ou superior.
+- Git (caso queira clonar o repositório).
+
+## Instalação
+
+```bash
+git clone https://github.com/CadevV/RPG-Terminal.git
+cd RPG-Terminal
 ```
 
-# INSTALAÇÂO
+Não é necessário instalar dependências externas.
 
+## Executando
+
+```bash
+node index.js
 ```
-git clone https://github.com/CadevV/RPG-Terminal
-npm run start
-ou
-Executar o Iniciar.bat
+
+No Windows, também é possível executar o arquivo `Iniciar.bat`.
+
+## Testes
+
+```bash
+npm test
 ```
+
+O banco de dados SQLite é criado automaticamente durante a execução do jogo.
 
 ### DESENVOLVIMENTO
 Feito por CADEVV
