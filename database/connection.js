@@ -5,8 +5,12 @@ export const db = new DatabaseSync(
 )
 
 /*
+    ATENÇÃO: Apaga todos os personagens salvos.
+    Caso a tabela esteja desatualizada, descomente,
+    execute o jogo uma vez e comente novamente.
+
 db.exec(`
-    DROP TABLE tbPerson    
+    DROP TABLE IF EXISTS tbPerson
 `)
 */
 
@@ -17,6 +21,7 @@ db.exec(`
         classe TEXT NOT NULL,
         vida NUMBER NOT NULL,
         vidaMax NUMBER NOT NULL,
-        dano NUMBER NOT NULL
+        dano NUMBER NOT NULL,
+        defesa NUMBER NOT NULL
     )    
 `)

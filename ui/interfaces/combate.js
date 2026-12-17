@@ -1,5 +1,6 @@
 import {
   atacar,
+  defender,
   getRegistro,
   limparRegistro,
   selectMonster,
@@ -11,8 +12,6 @@ import { limparTela } from "../limparTela.js";
 import { exibirMonstro } from "../monstro.js";
 import { exibirPlayer } from "../player.js";
 
-const actions = [{ nome: "atacar", act: atacar }];
-
 export async function combate(input) {
   limparTela();
 
@@ -22,6 +21,12 @@ export async function combate(input) {
   }
 
   const monstro = selectMonster();
+
+  const actions = [
+    { nome: "atacar", act: atacar, params: [monstro, personActive] },
+    { nome: "Defender", act: defender, params: [personActive] },
+  ];
+
   console.log(
     `Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
   );
@@ -43,7 +48,7 @@ export async function combate(input) {
       const funcSelect = actions.find((el) => el.id === Number(select));
 
       if (funcSelect) {
-        funcSelect.act(monstro, personActive); //Temporario os parametros tem que ser dinamicos
+        funcSelect.act(...funcSelect.params);
         break;
       }
       exibirErro("Não Encontrado", "Ação invalida Selecione outra");

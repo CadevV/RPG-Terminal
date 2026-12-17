@@ -7,13 +7,16 @@ export const personActive = {
   vida: 0,
   vidaMax: 0,
   dano: 0,
+  defesa: 0,
+  defendendo: false,
+  riposta: false,
 };
 
 export function montarPersonagem(nome, classe) {
   personActive.id = null;
   ((personActive.nome = nome), (personActive.classe = classe.nome));
   ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
-  personActive.vidaMax = classe.lifeMax
+  personActive.vidaMax = classe.lifeMax, personActive.defesa = classe.def
 }
 
 export function carregarPersonagem(person) {
@@ -28,7 +31,8 @@ export function saveDatabase() {
             classe = ?,
             vida = ?,
             vidaMax = ?,
-            dano = ?
+            dano = ?,
+            defesa = ?
         WHERE id = ?
     `);
 
@@ -38,18 +42,20 @@ export function saveDatabase() {
     personActive.vida,
     personActive.vidaMax,
     personActive.dano,
+    personActive.defesa,
     personActive.id,
   );
 
   if (infoUp.changes <= 0) {
     const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano) VALUES (?, ?, ?, ?, ?) RETURNING id
+        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa) VALUES (?, ?, ?, ?, ?, ?) RETURNING id
     `);
     const result = query.get(
       personActive.nome,
       personActive.classe,
       personActive.vida,
       personActive.vidaMax,
+      personActive.defesa,
       personActive.dano,
     );
 
