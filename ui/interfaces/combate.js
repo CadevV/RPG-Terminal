@@ -27,6 +27,9 @@ export async function combate(input) {
     { nome: "Defender", act: defender, params: [personActive] },
   ];
 
+  personActive.defendendo = false
+  personActive.riposta = false
+
   console.log(
     `Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
   );

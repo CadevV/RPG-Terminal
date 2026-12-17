@@ -55,8 +55,8 @@ export function saveDatabase() {
       personActive.classe,
       personActive.vida,
       personActive.vidaMax,
-      personActive.defesa,
       personActive.dano,
+      personActive.defesa,
     );
 
     personActive.id = result.id;

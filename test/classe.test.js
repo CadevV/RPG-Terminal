@@ -11,6 +11,7 @@ describe("selectClass", () => {
       life: 30,
       lifeMax: 30,
       dmg: 5,
+      def: 6
     });
   });
 
@@ -22,6 +23,7 @@ describe("selectClass", () => {
       life: 30,
       lifeMax: 30,
       dmg: 5,
+      def: 6
     });
   });
 
