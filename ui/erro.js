@@ -1,8 +1,9 @@
+import chalk from "chalk"
+
 export function exibirErro(titulo, erro){
-    console.clear()
-    console.log(`${">".repeat(10)}${titulo}${"<".repeat(10)}`)
+    console.log(`${chalk.red(">").repeat(10)}${chalk.bold(titulo)}${chalk.red("<").repeat(10)}`)
 
-    console.log(`Erro:${erro}`)
+    console.log(`${chalk.red("Erro")}:${chalk.italic(erro)}`)
 
-    console.log(`${">".repeat(20 + titulo.length)}`)
+    console.log(`${chalk.red(">").repeat(20 + titulo.length)}`)
 }

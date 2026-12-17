@@ -7,7 +7,7 @@ export function barra(vidaAtual, vidaMaxima) {
   let barra = "█".repeat(tam);
   const preencher = 20 - barra.length;
 
-  if (preencher > 0) {
+  if (preencher >= 0) {
     barra = chalk.green(barra) + chalk.red("░".repeat(preencher));
   }
 

@@ -1,6 +1,7 @@
 import { db } from "../../database/connection.js";
 import { carregarPersonagem, montarPersonagem } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
+import { limparTela } from "../limparTela.js";
 import { exibirPlayer } from "../player.js";
 
 export async function continuePerson(input) {
@@ -42,6 +43,7 @@ export async function continuePerson(input) {
         dmg: select.dano,
       };
 
+      limparTela()
       carregarPersonagem(select)
       exibirPlayer(select.nome, classe);
       break;

@@ -22,7 +22,7 @@ export async function menu(input) {
     const page = await input.question("Selecione: ");
     const selected = pages.find((el) => el.id === Number(page));
     if (selected) {
-      await selected.action();
+      await selected.action(input);
 
       if (selected.break) {
         break;

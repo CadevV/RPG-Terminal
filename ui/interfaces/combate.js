@@ -1,26 +1,56 @@
-import { atacar, selectMonster, verificarVitoria } from "../../game/combate.js"
-import { personActive } from "../../game/player.js"
-import { exibirMonstro } from "../monstro.js"
-import { exibirPlayer } from "../player.js"
+import { atacar, selectMonster, verificarVitoria } from "../../game/combate.js";
+import { personActive } from "../../game/player.js";
+import { exibirErro } from "../erro.js";
+import { limparTela } from "../limparTela.js";
+import { exibirMonstro } from "../monstro.js";
+import { exibirPlayer } from "../player.js";
 
-export async function combate() { 
-    if(personActive.vida <= 0){
-        console.log("Personagem Morto")
-        return
+const actions = [{ nome: "atacar", act: atacar }];
+
+export async function combate(input) {
+  limparTela();
+
+  if (personActive.vida <= 0) {
+    console.log("Personagem Morto");
+    return;
+  }
+
+  const monstro = selectMonster();
+  console.log(
+    `Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
+  );
+
+  exibirMonstro(monstro);
+  exibirPlayer();
+  while (monstro.vida > 0 && personActive.vida > 0) {
+    console.log("Ações: ");
+
+    actions.forEach((el, index) => {
+      actions[index] = { ...el, id: (index + 1) };
+      console.log([index + 1] + " - " + el.nome.toUpperCase());
+    });
+
+    while (true) {
+      const select = await input.question("Selecione uma Ação: ");
+
+      const funcSelect = actions.find((el) => el.id === Number(select));
+
+      if (funcSelect) {
+        funcSelect.act(monstro, personActive); //Temporario os parametros tem que ser dinamicos
+        break;
+      }
+      exibirErro("Não Encontrado", "Ação invalida Selecione outra");
     }
 
-    const monstro = selectMonster()
-    console.log(`Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`)
+    limparTela();
 
-    exibirMonstro(monstro)
-    exibirPlayer()
+    atacar(personActive, monstro);
 
-    while (monstro.vida > 0 && personActive.vida > 0){
-        atacar(monstro, personActive)
-        atacar(personActive, monstro)
-    }
+    exibirMonstro(monstro);
+    exibirPlayer();
+  }
 
-    const result = verificarVitoria(personActive, monstro)
+  const result = verificarVitoria(personActive, monstro);
 
-    console.log(`o ${result} Ganhou`)
+  console.log(`o ${result} Ganhou`);
 }
