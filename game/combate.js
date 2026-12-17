@@ -1,4 +1,14 @@
 import { monstros } from "../data/monstros.js";
+import chalk from "chalk";
+
+let registro = []
+
+export function getRegistro(clear){
+    if(clear){
+        registro = []
+    }
+    return registro
+}
 
 export function selectMonster(){
     const monsterRandom = Math.floor(Math.random() * monstros.length)
@@ -23,4 +33,8 @@ export function atacar(alvo, atacante){
         return
     }
     alvo.vida -= atacante.dano
+    
+    const action = `${chalk.blue(atacante.nome)} Atacou ${chalk.red(alvo.nome)} e causou ${chalk.red(atacante.dano)} pontos de dano`
+
+    registro.push(action)
 }
