@@ -45,13 +45,13 @@ export function atacar(alvo, atacante) {
   } else {
     //meio gambiarra
     if (atacante.riposta) {
-        alvo.vida -= atacante.dano + Math.round(atacante.defesa * 0.5) 
+        alvo.vida -= atacante.dano + Math.round(atacante.defesa * 0.9) 
         atacante.riposta = false
 
-        dano = atacante.dano + Math.round(atacante.defesa * 0.5) 
+        dano = atacante.dano + Math.round(atacante.defesa * 0.9) 
     } else {
       alvo.vida -= atacante.dano;
-      
+
       dano = atacante.dano
     }
   }
