@@ -1,6 +1,7 @@
 import {
   atacar,
   getRegistro,
+  limparRegistro,
   selectMonster,
   verificarVitoria,
 } from "../../game/combate.js";
@@ -25,7 +26,7 @@ export async function combate(input) {
     `Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
   );
 
-  getRegistro(true);
+  limparRegistro();
   exibirMonstro(monstro);
   exibirPlayer();
   while (monstro.vida > 0 && personActive.vida > 0) {
@@ -56,7 +57,7 @@ export async function combate(input) {
     exibirPlayer();
     const registro = getRegistro();
 
-    registro.forEach((el) => {
+    registro.slice(-5).forEach((el) => {
       console.log(el);
     });
   }

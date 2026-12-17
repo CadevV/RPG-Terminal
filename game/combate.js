@@ -3,11 +3,12 @@ import chalk from "chalk";
 
 let registro = []
 
-export function getRegistro(clear){
-    if(clear){
-        registro = []
-    }
+export function getRegistro(){
     return registro
+}
+
+export function limparRegistro(){
+    registro = []
 }
 
 export function selectMonster(){
