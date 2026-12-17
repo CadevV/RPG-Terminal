@@ -8,8 +8,8 @@ describe("selectClass", () => {
 
     assert.deepEqual(result, {
       nome: "Guerreiro",
-      life: 20,
-      lifeMax: 20,
+      life: 30,
+      lifeMax: 30,
       dmg: 5,
     });
   });
@@ -19,8 +19,8 @@ describe("selectClass", () => {
 
     assert.deepEqual(result, {
       nome: "Guerreiro",
-      life: 20,
-      lifeMax: 20,
+      life: 30,
+      lifeMax: 30,
       dmg: 5,
     });
   });
