@@ -8,4 +8,5 @@ export function exibirInfoClass() {
   );
   console.log(`Defesa: ${personActive.defesa}`);
   console.log(`Dano: ${personActive.dano}`);
+  console.log(`Velocidade: ${personActive.velocidade}`)
 }

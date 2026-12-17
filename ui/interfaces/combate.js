@@ -27,8 +27,8 @@ export async function combate(input) {
     { nome: "Defender", act: defender, params: [personActive] },
   ];
 
-  personActive.defendendo = false
-  personActive.riposta = false
+  personActive.defendendo = false;
+  personActive.riposta = false;
 
   console.log(
     `Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
@@ -37,37 +37,63 @@ export async function combate(input) {
   limparRegistro();
   exibirMonstro(monstro);
   exibirPlayer();
-  while (monstro.vida > 0 && personActive.vida > 0) {
+
+  const ordem =
+    personActive.velocidade > monstro.velocidade
+      ? [personActive, monstro]
+      : [monstro, personActive];
+
+  async function turnoPlayer(input, atacante, alvo) {
+    const actions = [
+      { nome: "Atacar", act: atacar, params: [alvo, atacante] },
+      { nome: "Defender", act: defender, params: [atacante] },
+    ];
+
     console.log("Ações: ");
 
     actions.forEach((el, index) => {
-      actions[index] = { ...el, id: index + 1 };
-      console.log([index + 1] + " - " + el.nome.toUpperCase());
+      console.log(`${index + 1} - ${el.nome.toUpperCase()}`);
     });
 
     while (true) {
       const select = await input.question("Selecione uma Ação: ");
 
-      const funcSelect = actions.find((el) => el.id === Number(select));
+      const funcSelect = actions[Number(select) - 1];
 
       if (funcSelect) {
         funcSelect.act(...funcSelect.params);
         break;
       }
-      exibirErro("Não Encontrado", "Ação invalida Selecione outra");
+
+      exibirErro("Não Encontrado", "Ação inválida");
     }
+  }
 
-    limparTela();
+  while (monstro.vida > 0 && personActive.vida > 0) {
+    for (const atacante of ordem) {
+      const alvo = atacante === personActive ? monstro : personActive;
 
-    atacar(personActive, monstro);
+      if (atacante.vida <= 0 || alvo.vida <= 0) {
+        break;
+      }
 
-    exibirMonstro(monstro);
-    exibirPlayer();
-    const registro = getRegistro();
+      if (atacante === personActive) {
+        await turnoPlayer(input, atacante, alvo);
+      } else {
+        atacar(alvo, atacante);
+      }
 
-    registro.slice(-5).forEach((el) => {
-      console.log(el);
-    });
+      limparTela();
+
+      exibirMonstro(monstro);
+      exibirPlayer();
+
+      getRegistro()
+        .slice(-5)
+        .forEach((el) => {
+          console.log(el);
+        });
+    }
   }
 
   const result = verificarVitoria(personActive, monstro);

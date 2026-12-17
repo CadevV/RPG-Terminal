@@ -2,12 +2,17 @@ import { db } from "../database/connection.js";
 
 export const personActive = {
   id: null,
+  
+  // Core
   nome: "",
   classe: "",
   vida: 0,
   vidaMax: 0,
   dano: 0,
   defesa: 0,
+  velocidade: 0,
+
+  //Variables in-game
   defendendo: false,
   riposta: false,
 };
@@ -17,6 +22,7 @@ export function montarPersonagem(nome, classe) {
   ((personActive.nome = nome), (personActive.classe = classe.nome));
   ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
   personActive.vidaMax = classe.lifeMax, personActive.defesa = classe.def
+  personActive.velocidade = classe.vel
 }
 
 export function carregarPersonagem(person) {
@@ -32,7 +38,8 @@ export function saveDatabase() {
             vida = ?,
             vidaMax = ?,
             dano = ?,
-            defesa = ?
+            defesa = ?,
+            velocidade = ?
         WHERE id = ?
     `);
 
@@ -43,12 +50,13 @@ export function saveDatabase() {
     personActive.vidaMax,
     personActive.dano,
     personActive.defesa,
+    personActive.velocidade,
     personActive.id,
   );
 
   if (infoUp.changes <= 0) {
     const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa) VALUES (?, ?, ?, ?, ?, ?) RETURNING id
+        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id
     `);
     const result = query.get(
       personActive.nome,
@@ -57,6 +65,7 @@ export function saveDatabase() {
       personActive.vidaMax,
       personActive.dano,
       personActive.defesa,
+      personActive.velocidade
     );
 
     personActive.id = result.id;

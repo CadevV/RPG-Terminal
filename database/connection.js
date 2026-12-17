@@ -22,6 +22,7 @@ db.exec(`
         vida NUMBER NOT NULL,
         vidaMax NUMBER NOT NULL,
         dano NUMBER NOT NULL,
-        defesa NUMBER NOT NULL
+        defesa NUMBER NOT NULL,
+        velocidade NUMBER NOT NULL
     )    
 `)

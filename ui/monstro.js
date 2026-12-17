@@ -7,6 +7,7 @@ export function exibirMonstro(monstro){
     console.log(`Nome: ${monstro.nome}`);
     console.log(`Vida: ${monstro.vida}/${monstro.vidaMax} ${barra(monstro.vida, monstro.vidaMax)}`)
     console.log(`Dano: ${monstro.dano}`)
+    console.log(`Velocidade: ${monstro.velocidade}`)
 
     console.log(`${"=".repeat(33)}`)
 }
