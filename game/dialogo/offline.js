@@ -1,9 +1,7 @@
-import { clodoaldo } from "../../data/npcs/clodoaldo.js";
-
-export function conversar(pergunta) {
+export function conversar(pergunta, npc) {
     pergunta = pergunta.toLowerCase();
 
-    for (const key of clodoaldo) {
+    for (const key of npc) {
         const encontrou = key.palavras.some(
             palavra => pergunta.includes(palavra)
         );

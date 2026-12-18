@@ -1,6 +1,6 @@
 import { saveDatabase } from "../../game/player.js";
 import { combate } from "./combate.js";
-import { dialogo } from "./dialogo.js";
+import { escolhaNpc } from "./dialogo.js";
 
 const pages = [
   {
@@ -10,7 +10,7 @@ const pages = [
     break: false,
   },
   { nome: "Salvar", id: 2, action: saveDatabase, break: false },
-  { nome: "Conversar", id: 3, action: dialogo, break: false },
+  { nome: "Conversar", id: 3, action: escolhaNpc, break: false },
   { nome: "Sair", id: 4, action: () => console.log("Saindo..."), break: true },
 ];
 
