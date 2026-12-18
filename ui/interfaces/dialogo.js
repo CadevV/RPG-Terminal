@@ -1,5 +1,7 @@
+import { readConfig } from "../../components/readJson.js";
 import { clodoaldo } from "../../data/npcs/clodoaldo.js";
 import { conversar } from "../../game/dialogo/offline.js";
+import { dialogoOnline } from "../../game/dialogo/online.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 
@@ -8,7 +10,8 @@ const npcs = [
         id: 0,
         nome: "Clodoaldo",
         descricao: "Você encontra um camponês vestindo armadura e carregando uma espada velha.",
-        infos: clodoaldo
+        infos: clodoaldo,
+        lore: "./lore/npcs/clodoaldo.md"
     }
 ];
 
@@ -39,6 +42,7 @@ export async function escolhaNpc(input) {
 }
 
 export async function dialogo(input, npc) {
+    const modoEscolhido = readConfig()
     limparTela();
 
     console.log(npc.descricao);
@@ -46,7 +50,7 @@ export async function dialogo(input, npc) {
     do {
         const pergunta = await input.question("Oque vc fala: ");
 
-        const [resposta, tipo] = conversar(pergunta, npc.infos);
+        const [resposta, tipo] = modoEscolhido.dialogo === "offline" ? conversar(pergunta, npc.infos) : await dialogoOnline(pergunta, npc);
 
         console.log(resposta);
 
