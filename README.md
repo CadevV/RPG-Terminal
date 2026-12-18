@@ -9,7 +9,7 @@ Um simples RPG de terminal focado na criação de personagem feito para treinar 
 ## Classes
 
 ```
-MAGO (MAIS FORTE ATUAL)
+MAGO
 LADINO
 GUERREIRO
 ```
@@ -17,7 +17,7 @@ GUERREIRO
 ## Monstros
 
 ```
-CICLOPE (MAIS FORTE ATUAL)
+CICLOPE
 OGRO
 GOBLIN
 ```
@@ -25,10 +25,19 @@ GOBLIN
 # AVISOS
 
 ## VERSÂO
+
+### MVP (v1.0.0)
 Esta e uma MVP logo nao tem todas as funcionalidades planejadas porem já esta com as Features core
 
+### COMBATE UPDATE (v1.1.0) - ATUAL
+Atualização de combate que adicionou mecanicas focadas no combate e consagração do combate de turnos
+
 ## BALANCEAMENTO
+### MVP (v1.0.0)
 Esta bem desbalanceado por enquanto pois o foco era fazer um RPG funcional em futuras versões balenceamento sera ajustado
+
+### v1.1.0
+Rebalancementos com novas mecanicas que visam deixar as classes mais equiparadas ainda com falhas porem mais justo com o jogador
 
 ## Requisitos
 
@@ -58,7 +67,8 @@ No Windows, também é possível executar o arquivo `Iniciar.bat`.
 npm test
 ```
 
-O banco de dados SQLite é criado automaticamente durante a execução do jogo.
+O banco de dados SQLite é criado automaticamente durante a execução do jogo. <br />
+AVISO: CASO TENHA BAIXADO UMA VERSÂO ANTERIOR DESCOMENTE O DROP E EXECUTE O PROGRAMA E COMENTE DENOVO!!!
 
 ### DESENVOLVIMENTO
 Feito por CADEVV
