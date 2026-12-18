@@ -12,5 +12,5 @@ export function conversar(pergunta, npc) {
     }
 
     const naoEntendi = npc.find((el) => el.tipo === "invalido")
-    return naoEntendi.resposta;
+    return [naoEntendi.resposta, naoEntendi.tipo];
 }

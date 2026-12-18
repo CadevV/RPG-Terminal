@@ -3,7 +3,14 @@ import { conversar } from "../../game/dialogo/offline.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 
-const npcs = [{ nome: "clodoaldo", infos: clodoaldo, id: 0 }];
+const npcs = [
+    {
+        id: 0,
+        nome: "Clodoaldo",
+        descricao: "Você encontra um camponês vestindo armadura e carregando uma espada velha.",
+        infos: clodoaldo
+    }
+];
 
 export async function escolhaNpc(input) {
   console.log("NPCS proximos");
@@ -28,25 +35,23 @@ export async function escolhaNpc(input) {
     );
   }
 
-  await dialogo(input, npc.infos);
+  await dialogo(input, npc);
 }
 
 export async function dialogo(input, npc) {
-  limparTela();
-  console.log(
-    "Você Encontra um campones vestindo armadura e carregando uma espada velha",
-  );
+    limparTela();
 
-  let continuar = "";
-  do {
-    const pergunta = await input.question("Oque vc fala: ");
+    console.log(npc.descricao);
 
-    const [resposta, tipo] = conversar(pergunta, npc);
+    do {
+        const pergunta = await input.question("Oque vc fala: ");
 
-    console.log(resposta);
+        const [resposta, tipo] = conversar(pergunta, npc.infos);
 
-    if(tipo == "despedida"){
-        break
-    }
-  } while (true);
+        console.log(resposta);
+
+        if (tipo === "despedida") {
+            break;
+        }
+    } while (true);
 }

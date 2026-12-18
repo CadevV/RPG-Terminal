@@ -11,7 +11,7 @@ export const clodoaldo = [
   },
   {
     tipo: "invalido",
-    palavras: [],
+    palavras: [" "],
     resposta: "Por Acaso um mago te amaldiçoou não entendi uma palavra sequer",
   },
 ];
