@@ -1,8 +1,9 @@
+import { existsSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 
 export async function getApiKey(input, state) {
   if (state === false) {
-    await writeFile("./.env", "GEMINI_API_KEY=", "utf8")
+    await writeFile("./.env", "GEMINI_API_KEY=", "utf8");
     return true;
   }
 
@@ -18,10 +19,30 @@ export async function getApiKey(input, state) {
       Object.entries(vars)
         .map(([chave, valor]) => `${chave}=${valor}`)
         .join("\n") + "\n";
-    
-    await writeFile("./.env", conteudo, { encoding: "utf8" })
+
+    await writeFile("./.env", conteudo, { encoding: "utf8" });
 
     return true;
   }
   return false;
+}
+
+export async function alterarDialogo(input, state) {
+  if (state === false) {
+    return true;
+  }
+  const verificar = existsSync("./.env");
+
+  if (!verificar) {
+    return false;
+  }
+  const conteudo = readFileSync("./.env", "utf8");
+
+  const [chave, valor] = conteudo.split("=");
+
+  if (!valor?.trim()) {
+    return false;
+  }
+
+  return true;
 }

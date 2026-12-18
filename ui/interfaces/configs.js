@@ -2,7 +2,7 @@ import chalk from "chalk";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { patchConfig, readConfig } from "../../components/readJson.js";
-import { getApiKey } from "../../game/cadastroConfigs.js";
+import { alterarDialogo, getApiKey } from "../../game/cadastroConfigs.js";
 
 export async function configs(input) {
   do {
@@ -18,7 +18,7 @@ export async function configs(input) {
           { nome: "online", estado: true },
           { nome: "offline", estado: false },
         ],
-        data: () => true,
+        data: alterarDialogo,
       },
       {
         nome: "Cadastrar Chave De API",
