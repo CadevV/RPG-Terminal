@@ -15,10 +15,10 @@ export function conversar(pergunta, npc) {
         melhorResposta = key;
       }
     }
+  }
 
-    if (melhorResposta) {
-      return [melhorResposta.resposta, melhorResposta.tipo];
-    }
+  if (melhorResposta) {
+    return [melhorResposta.resposta, melhorResposta.tipo];
   }
 
   const naoEntendi = npc.find((el) => el.tipo === "invalido");
