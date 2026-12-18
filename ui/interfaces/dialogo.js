@@ -41,12 +41,12 @@ export async function dialogo(input, npc) {
   do {
     const pergunta = await input.question("Oque vc fala: ");
 
-    const resposta = conversar(pergunta, npc);
+    const [resposta, tipo] = conversar(pergunta, npc);
 
     console.log(resposta);
 
-    continuar = await input.question(
-      "Deseja continuar a conversa? (SIM OU NÃO): ",
-    );
-  } while (continuar.trim().toUpperCase() === "SIM");
+    if(tipo == "despedida"){
+        break
+    }
+  } while (true);
 }
