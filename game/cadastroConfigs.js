@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 
 export async function getApiKey(input, state) {
   if (state === false) {
+    await writeFile("./.env", "GEMINI_API_KEY=", "utf8")
     return true;
   }
 
@@ -10,7 +11,7 @@ export async function getApiKey(input, state) {
 
   if (pergunta.trim().length === 53) {
     const vars = {
-      GEMINI_API_KEY: pergunta,
+      GEMINI_API_KEY: pergunta.trim(),
     };
 
     const conteudo =
@@ -18,8 +19,8 @@ export async function getApiKey(input, state) {
         .map(([chave, valor]) => `${chave}=${valor}`)
         .join("\n") + "\n";
     
-    await writeFile("./.env", conteudo, { encoding: "utf8", flag: "wx" })
-    
+    await writeFile("./.env", conteudo, { encoding: "utf8" })
+
     return true;
   }
   return false;
