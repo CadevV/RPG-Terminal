@@ -92,6 +92,6 @@ describe("defender", ()=>{
 
         const result = defender(defensor)
 
-        assert(result, defensor)
+        assert.equal(result.defendendo, true);
     })
 })

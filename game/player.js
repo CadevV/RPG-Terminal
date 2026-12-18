@@ -22,7 +22,7 @@ export function montarPersonagem(nome, classe) {
   ((personActive.nome = nome), (personActive.classe = classe.nome));
   ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
   personActive.vidaMax = classe.lifeMax, personActive.defesa = classe.def
-  personActive.velocidade = classe.vel
+  personActive.velocidade = classe.velocidade
 }
 
 export function carregarPersonagem(person) {
