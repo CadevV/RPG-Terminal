@@ -3,6 +3,7 @@ import { createPerson } from "./ui/interfaces/createPerson.js";
 import { db } from "./database/connection.js";
 import { continuePerson } from "./ui/interfaces/continuePerson.js";
 import { menu } from "./ui/interfaces/menu.js";
+import { configs } from "./ui/interfaces/configs.js";
 
 console.clear();
 
@@ -16,11 +17,13 @@ while (true) {
 
   console.log("[1] - Criar Personagem");
   console.log("[2] - Continuar Campanha");
-  console.log("[3] - Sair");
+  console.log("[3] - Configurações");
+  console.log("[4] - Sair");
   const page = await input.question("Qual Pagina Deseja Acessar?: ");
 
   console.log(`${`=`.repeat(28)}`);
 
+  //gambiarra preguiça de refatorar
   if (page === "1") {
     console.log("Entrando...");
     await createPerson(input);
@@ -32,6 +35,9 @@ while (true) {
       break;
     }
   } else if (page === "3") {
+    console.log("Entrando...");
+    await configs(input)
+  } else if (page == "4") {
     console.log("Saindo...");
     process.exit(0);
   } else {
@@ -39,7 +45,7 @@ while (true) {
   }
 }
 
-await menu(input)
+await menu(input);
 
 input.close();
 db.close();

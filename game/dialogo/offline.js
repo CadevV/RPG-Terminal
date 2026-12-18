@@ -1,12 +1,14 @@
+import { normalizarTexto } from "../../components/normalizarTexto.js";
+
 export function conversar(pergunta, npc) {
-  pergunta = pergunta.toLowerCase();
+  pergunta = normalizarTexto(pergunta);
 
   let maiorPontuacao = 0;
   let melhorResposta = null;
 
   for (const key of npc) {
     const encontrou = key.palavras.filter((palavra) =>
-      pergunta.includes(palavra),
+      pergunta.includes(normalizarTexto(palavra)),
     );
 
     for (const palavra of encontrou) {
