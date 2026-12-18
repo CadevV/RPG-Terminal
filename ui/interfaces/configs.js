@@ -50,7 +50,15 @@ export async function configs(input) {
       exibirErro("Não encontrado", "Seleção invalida selecione outro");
     }
 
-    console.log(opcaoSelecionada ? opcaoSelecionada.nome : "");
+    if (opcaoSelecionada) {
+      console.log(opcaoSelecionada.nome);
+
+      const [off, on] = opcaoSelecionada.act;
+
+      configsInfos[opcaoSelecionada.key] =
+        off === configsInfos[opcaoSelecionada.key] ? on : off;
+      patchConfig(configsInfos);
+    }
 
     if (select === "-1") {
       const confirma = await input.question(
@@ -58,14 +66,9 @@ export async function configs(input) {
       );
 
       if (confirma === "0") {
-        return
+        break;
       }
     }
-
-    const [off, on] = opcaoSelecionada.act
-
-    configsInfos[opcaoSelecionada.key] = off === configsInfos[opcaoSelecionada.key] ? on : off;
-    patchConfig(configsInfos)
 
     console.log("=".repeat(33));
   } while (true);
