@@ -1,17 +1,16 @@
 import { GoogleGenAI } from "@google/genai";
 import { readFileSync } from "node:fs";
 
-export async function dialogoOnline(pergunta, npc) {
+export function criarChat(npc) {
   const lore = readFileSync(npc.lore, "utf8");
 
   process.loadEnvFile("./.env");
-  process.env.GEMINI_API_KEY;
 
   const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
   });
 
-  const resposta = await ai.models.generateContent({
+  const chat = ai.chats.create({
     config: {
       systemInstruction: `${lore}
 
@@ -42,7 +41,14 @@ export async function dialogoOnline(pergunta, npc) {
       },
     },
     model: "gemini-3.5-flash-lite",
-    contents: pergunta,
+  });
+
+  return chat
+}
+
+export async function dialogoOnline(pergunta, chat) {
+  const resposta = await chat.sendMessage({
+    message: pergunta,
   });
 
   const dados = JSON.parse(resposta.text);
