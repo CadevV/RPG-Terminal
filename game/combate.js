@@ -31,34 +31,39 @@ export function verificarVitoria(player, monster) {
 
 export function atacar(alvo, atacante) {
   if (alvo.vida <= 0 || atacante.vida <= 0) {
-    return;
+    return [0, alvo.vida];
   }
 
-  let dano = 0
+  let dano = 0;
 
+  // Gambiarra Refatorar depois
   if (alvo.defendendo) {
     alvo.defendendo = false;
     alvo.riposta = true;
-    alvo.vida -= Math.max(0, atacante.dano - alvo.defesa);
-
-    dano = Math.max(0, atacante.dano - alvo.defesa);
-  } else {
-    //meio gambiarra
-    if (atacante.riposta) {
-        alvo.vida -= atacante.dano + Math.round(atacante.defesa * 0.9) 
-        atacante.riposta = false
-
-        dano = atacante.dano + Math.round(atacante.defesa * 0.9) 
+    if (!atacante.riposta) {
+      dano = Math.max(0, atacante.dano - alvo.defesa);
     } else {
-      alvo.vida -= atacante.dano;
-
-      dano = atacante.dano
+      dano = Math.max(
+        0,
+        atacante.dano - alvo.defesa + Math.round(atacante.defesa * 0.9),
+      );
     }
+
+    alvo.vida -= dano;
+  } else {
+    if (atacante.riposta) {
+      dano = atacante.dano + Math.round(atacante.defesa * 0.9);
+      atacante.riposta = false;
+    } else {
+      dano = atacante.dano;
+    }
+    alvo.vida -= dano;
   }
 
   const action = `${chalk.blue(atacante.nome)} Atacou ${chalk.red(alvo.nome)} causou ${chalk.red(dano)} pontos de dano`;
-
   registro.push(action);
+
+  return [dano, alvo.vida];
 }
 
 export function defender(defensor) {
@@ -67,4 +72,6 @@ export function defender(defensor) {
   const action = `${chalk.blue(defensor.nome)} Defendeu e Ignorou ${defensor.defesa} de dano e abriu uma brecha no inimigo`;
 
   registro.push(action);
+
+  return defensor
 }

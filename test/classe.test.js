@@ -12,7 +12,7 @@ describe("selectClass", () => {
       lifeMax: 30,
       dmg: 5,
       def: 6,
-      vel: 3
+      velocidade: 3
     });
   });
 
@@ -25,7 +25,7 @@ describe("selectClass", () => {
       lifeMax: 30,
       dmg: 5,
       def: 6,
-      vel: 3
+      velocidade: 3
     });
   });
 
