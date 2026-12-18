@@ -1,16 +1,26 @@
 export function conversar(pergunta, npc) {
-    pergunta = pergunta.toLowerCase();
+  pergunta = pergunta.toLowerCase();
 
-    for (const key of npc) {
-        const encontrou = key.palavras.some(
-            palavra => pergunta.includes(palavra)
-        );
+  let maiorPontuacao = 0;
+  let melhorResposta = null;
 
-        if (encontrou) {
-            return [key.resposta, key.tipo];
-        }
+  for (const key of npc) {
+    const encontrou = key.palavras.filter((palavra) =>
+      pergunta.includes(palavra),
+    );
+
+    for (const palavra of encontrou) {
+      if (palavra.length > maiorPontuacao) {
+        maiorPontuacao = palavra.length;
+        melhorResposta = key;
+      }
     }
 
-    const naoEntendi = npc.find((el) => el.tipo === "invalido")
-    return [naoEntendi.resposta, naoEntendi.tipo];
+    if (melhorResposta) {
+      return [melhorResposta.resposta, melhorResposta.tipo];
+    }
+  }
+
+  const naoEntendi = npc.find((el) => el.tipo === "invalido");
+  return [naoEntendi.resposta, naoEntendi.tipo];
 }
