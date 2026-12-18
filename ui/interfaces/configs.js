@@ -2,6 +2,7 @@ import chalk from "chalk";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { patchConfig, readConfig } from "../../components/readJson.js";
+import { getApiKey } from "../../game/cadastroConfigs.js";
 
 export async function configs(input) {
   do {
@@ -13,14 +14,22 @@ export async function configs(input) {
         key: "dialogo",
         atual: configsInfos.dialogo,
         id: 0,
-        act: ["online", "offline"],
+        act: [
+          { nome: "online", estado: true },
+          { nome: "offline", estado: false },
+        ],
+        data: () => true,
       },
       {
         nome: "Cadastrar Chave De API",
         key: "apiKey",
         atual: configsInfos.apiKey,
         id: 1,
-        act: ["Chave Cadastrada", "Nenhuma Chave de api cadastrada"],
+        act: [
+          { nome: "Chave Cadastrada", estado: true },
+          { nome: "Nenhuma Chave de api cadastrada", estado: false },
+        ],
+        data: getApiKey,
       },
     ];
     limparTela();
@@ -54,10 +63,14 @@ export async function configs(input) {
       console.log(opcaoSelecionada.nome);
 
       const [off, on] = opcaoSelecionada.act;
+      const state = off.nome === configsInfos[opcaoSelecionada.key] ? on : off;
 
-      configsInfos[opcaoSelecionada.key] =
-        off === configsInfos[opcaoSelecionada.key] ? on : off;
-      patchConfig(configsInfos);
+      const dados = await opcaoSelecionada.data(input, state.estado);
+
+      if (dados) {
+        configsInfos[opcaoSelecionada.key] = state.nome;
+        patchConfig(configsInfos);
+      }
     }
 
     if (select === "-1") {
