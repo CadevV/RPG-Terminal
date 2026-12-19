@@ -66,6 +66,8 @@ export async function combate(input, monstro) {
     }
   }
 
+  let turnos = 0
+
   while (monstro.vida > 0 && personActive.vida > 0) {
     for (const atacante of ordem) {
       const alvo = atacante === personActive ? monstro : personActive;
@@ -74,10 +76,23 @@ export async function combate(input, monstro) {
         break;
       }
 
+      const turnosPlayer = turnos < 3 ? Math.max(
+        1,
+        Math.min(3 ,Math.floor(personActive.velocidade / monstro.velocidade),)
+      ) : 1;
+      const turnosMonstro = turnos < 3 ? Math.max(
+        1,
+        Math.min(3 ,Math.floor(monstro.velocidade / personActive.velocidade),)
+      ) : 1;
+
       if (atacante === personActive) {
-        await turnoPlayer(input, atacante, alvo);
+        for (let i = 0; i < turnosPlayer; i++) {
+          await turnoPlayer(input, atacante, alvo);
+        }
       } else {
-        atacar(alvo, atacante);
+        for (let i = 0; i < turnosMonstro; i++) {
+          atacar(alvo, atacante);
+        }
       }
 
       limparTela();
@@ -90,6 +105,7 @@ export async function combate(input, monstro) {
         .forEach((el) => {
           console.log(el);
         });
+      turnos++
     }
   }
 
