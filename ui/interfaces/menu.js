@@ -15,9 +15,9 @@ const pages = [
   { nome: "Sair", id: 4, action: () => console.log("Saindo..."), break: true },
 ];
 
-const monstro = selectMonster();
-
 export async function menu(input) {
+  let monstro = selectMonster();
+
   console.log(`${"=".repeat(10)}RPG${"=".repeat(10)}`);
   while (true) {
     console.log("OPCOES");
@@ -28,6 +28,9 @@ export async function menu(input) {
     const selected = pages.find((el) => el.id === Number(page));
     if (selected) {
       await selected.action(input, monstro);
+      if (monstro.vida <= 0) {
+        monstro = selectMonster();
+      }
 
       if (selected.break) {
         break;
