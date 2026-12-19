@@ -2,6 +2,7 @@ import { readConfig } from "../../components/readJson.js";
 import { clodoaldo } from "../../data/npcs/clodoaldo.js";
 import { conversar } from "../../game/dialogo/offline.js";
 import { criarChat, dialogoOnline } from "../../game/dialogo/online.js";
+import { personActive } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 
@@ -16,7 +17,7 @@ const npcs = [
   },
 ];
 
-export async function escolhaNpc(input) {
+export async function escolhaNpc(input, monstro) {
   console.log("NPCS proximos");
   for (const npc of npcs) {
     console.log(`[${npc.id}] - ${npc.nome}`);
@@ -39,17 +40,19 @@ export async function escolhaNpc(input) {
     );
   }
 
-  await dialogo(input, npc);
+  await dialogo(input, npc, monstro);
 }
 
-export async function dialogo(input, npc) {
+export async function dialogo(input, npc, monstro) {
   const modoEscolhido = readConfig();
-  const chat = modoEscolhido.dialogo === "online" ? criarChat(npc) : null;
+  const chat = modoEscolhido.dialogo === "online" ? criarChat(npc, personActive, monstro) : null;
   limparTela();
 
   console.log(npc.descricao);
 
   do {
+    console.log(" ")
+
     const pergunta = await input.question("Oque vc fala: ");
 
     const [resposta, tipo] =

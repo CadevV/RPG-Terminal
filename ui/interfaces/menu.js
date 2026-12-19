@@ -1,3 +1,4 @@
+import { selectMonster } from "../../game/combate.js";
 import { saveDatabase } from "../../game/player.js";
 import { combate } from "./combate.js";
 import { escolhaNpc } from "./dialogo.js";
@@ -14,6 +15,8 @@ const pages = [
   { nome: "Sair", id: 4, action: () => console.log("Saindo..."), break: true },
 ];
 
+const monstro = selectMonster();
+
 export async function menu(input) {
   console.log(`${"=".repeat(10)}RPG${"=".repeat(10)}`);
   while (true) {
@@ -24,7 +27,7 @@ export async function menu(input) {
     const page = await input.question("Selecione: ");
     const selected = pages.find((el) => el.id === Number(page));
     if (selected) {
-      await selected.action(input);
+      await selected.action(input, monstro);
 
       if (selected.break) {
         break;

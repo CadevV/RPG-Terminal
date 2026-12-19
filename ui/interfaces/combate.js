@@ -3,7 +3,6 @@ import {
   defender,
   getRegistro,
   limparRegistro,
-  selectMonster,
   verificarVitoria,
 } from "../../game/combate.js";
 import { personActive } from "../../game/player.js";
@@ -12,15 +11,13 @@ import { limparTela } from "../limparTela.js";
 import { exibirMonstro } from "../monstro.js";
 import { exibirPlayer } from "../player.js";
 
-export async function combate(input) {
+export async function combate(input, monstro) {
   limparTela();
 
   if (personActive.vida <= 0) {
     console.log("Personagem Morto");
     return;
   }
-
-  const monstro = selectMonster();
 
   const actions = [
     { nome: "atacar", act: atacar, params: [monstro, personActive] },
