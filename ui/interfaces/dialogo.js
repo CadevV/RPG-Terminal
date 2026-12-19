@@ -18,6 +18,10 @@ const npcs = [
 ];
 
 export async function escolhaNpc(input, monstro) {
+  if (personActive.vida <= 0) {
+    console.log("Personagem Morto");
+    return;
+  }
   console.log("NPCS proximos");
   for (const npc of npcs) {
     console.log(`[${npc.id}] - ${npc.nome}`);
@@ -45,13 +49,16 @@ export async function escolhaNpc(input, monstro) {
 
 export async function dialogo(input, npc, monstro) {
   const modoEscolhido = readConfig();
-  const chat = modoEscolhido.dialogo === "online" ? criarChat(npc, personActive, monstro) : null;
+  const chat =
+    modoEscolhido.dialogo === "online"
+      ? criarChat(npc, personActive, monstro)
+      : null;
   limparTela();
 
   console.log(npc.descricao);
 
   do {
-    console.log(" ")
+    console.log(" ");
 
     const pergunta = await input.question("Oque vc fala: ");
 

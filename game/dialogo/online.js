@@ -34,7 +34,16 @@ export function criarChat(npc, person, monstro) {
 
         INFORMAÇÕES PERCEPTÍVEIS DO JOGADOR:
         - A classe aparente do jogador é ${person.classe}.
-        - Utilize essa informação de acordo com a personalidade do NPC.
+        - A condição física aparente do jogador deve ser interpretada
+          comparando sua vida atual (${person.vida}) com sua
+          vida máxima (${person.vidaMax}).
+        - Interprete essa proporção como sinais físicos de saúde,
+          ferimentos ou debilidade.
+        - Nunca mencione valores numéricos, porcentagens ou pontos de vida.
+        - Reaja à condição física do jogador conforme a personalidade do NPC.
+        - Não invente ferimentos específicos que não foram informados.
+        - Não mencione a condição física em todas as respostas,
+          apenas quando for relevante ou natural.
         - Não presuma informações sobre o jogador que não foram fornecidas ou reveladas durante a conversa.
 
         INFORMAÇÕES ADQUIRIVEIS (Depedendo se o jogador agradar o npc ele pode soltar essa informação ou item para ajudar)
@@ -72,6 +81,6 @@ export async function dialogoOnline(pergunta, chat) {
 
     return [dados.resposta, dados.tipo];
   } catch {
-    return ["Calma Jovem fala mais devegar", "invalido"]
+    return ["Calma Jovem fala mais devegar", "invalido"];
   }
 }
