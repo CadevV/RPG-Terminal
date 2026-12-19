@@ -1,11 +1,20 @@
 import chalk from "chalk";
 import { personActive } from "../game/player.js";
-import { exibirInfoClass } from "./classe.js"
+import { barra } from "../components/barraVida.js";
 
-export function exibirPlayer(){
-    console.log(`${"=".repeat(10)}${chalk.blue("INFOS PLAYER")}${"=".repeat(10)}`)
-    console.log(`Nome: ${personActive.nome}`);
+export function exibirPlayer() {
+  console.log(
+    `${"=".repeat(10)}${chalk.blue("INFOS PLAYER")}${"=".repeat(10)}`,
+  );
 
-    exibirInfoClass()
-    console.log(`${"=".repeat(32)}`)
+  console.log(`Nome: ${personActive.nome}`);
+  console.log(`Classe: ${personActive.classe}`);
+  console.log(
+    `Vida: ${personActive.vida}/${personActive.vidaMax} ${barra(personActive.vida, personActive.vidaMax)}`,
+  );
+  console.log(`Defesa: ${personActive.defesa}`);
+  console.log(`Dano: ${personActive.dano}`);
+  console.log(`Velocidade: ${personActive.velocidade}`);
+
+  console.log(`${"=".repeat(32)}`);
 }

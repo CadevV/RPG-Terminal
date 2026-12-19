@@ -73,3 +73,22 @@ export function saveDatabase() {
 
   console.log("Personagem Salvo")
 }
+
+export function deletePerson(id){
+  const verifica = db.prepare(`SELECT * FROM tbPerson WHERE id = ?`)
+  const personagem = verifica.get(id)
+
+  if(!personagem) {
+    return false
+  }
+
+  db.prepare(`
+    DELETE FROM tbPerson WHERE id = ?  
+  `)
+
+  db.run(
+    personagem.id
+  )
+
+  return true
+}

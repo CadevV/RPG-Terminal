@@ -105,8 +105,9 @@ export async function combate(input, monstro) {
         .forEach((el) => {
           console.log(el);
         });
-      turnos++
     }
+
+    turnos++
   }
 
   const result = verificarVitoria(personActive, monstro);

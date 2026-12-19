@@ -4,6 +4,7 @@ import { exibirPlayer } from "../player.js";
 import { montarPersonagem } from "../../game/player.js";
 import { limparTela } from "../limparTela.js";
 import { exibirErro } from "../erro.js";
+import { select } from "../select.js";
 
 export async function createPerson(input) {
   const name = await input.question("Digite o Nome: ");
@@ -18,12 +19,16 @@ export async function createPerson(input) {
     infoClass = selectClass(classe);
 
     if (infoClass) {
-      break;
+      const confirmSelect = await select(input, "Confirmar Seleção", infoClass);
+      if (confirmSelect) {
+        break;
+      }
+    } else {
+      exibirErro("Classe", "Classe Invalida");
     }
-    exibirErro("Classe","Classe Invalida")
   }
 
-  limparTela()
+  limparTela();
   montarPersonagem(name, infoClass);
   exibirPlayer(name, infoClass);
 }
