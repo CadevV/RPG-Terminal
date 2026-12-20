@@ -1,3 +1,4 @@
+import { enterContinue } from "../../components/enterContinue.js";
 import {
   atacar,
   defender,
@@ -28,12 +29,14 @@ export async function combate(input, monstro) {
   personActive.riposta = false;
 
   console.log(
-    `Andando Por uma floresta magica vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
+    `Andando Por uma ${monstro.local} vc encontra um ${monstro.nome} e ele te vê e avança em vc`,
   );
 
   limparRegistro();
   exibirMonstro(monstro);
   exibirPlayer();
+
+  await enterContinue(input)
 
   const ordem =
     personActive.velocidade > monstro.velocidade

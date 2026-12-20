@@ -14,6 +14,8 @@ export function exibirMonstro(monstro) {
   console.log(`Condição: ${condicaoFisica(monstro.vida, monstro.vidaMax)}`);
   console.log(`Dano: ${monstro.dano}`);
   console.log(`Velocidade: ${monstro.velocidade}`);
+  console.log("Descrição:")
+  console.log(monstro.desc)
 
   console.log(`${"=".repeat(33)}`);
 }
