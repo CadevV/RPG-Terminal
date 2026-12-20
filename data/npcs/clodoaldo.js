@@ -6,7 +6,7 @@ export let clodoaldo = [
   },
   {
     tipo: "despedida",
-    palavras: ["tchau", "até", "adeus"],
+    palavras: ["tchau", "até", "adeus", "sair"],
     resposta: "Adeus Jovem",
   },
   {
@@ -20,11 +20,21 @@ export let clodoaldo = [
       "magos sao bons",
       "magia e boa",
       "odeio magos",
-      "magia é injusto",
+      "magia e injusto",
       "magia devia ser regularizada",
     ],
     resposta:
       "A magia em um todo deveria ser totalmente regularizada não é justo tudo isso humanos não nasceram pra estar a merce de quem teve sorte no nascimento, por isso eu faço parte do movimento de regularização da magia",
+  },
+  {
+    tipo: "agradecer",
+    palavras: ["obrigado", "agradeço"],
+    resposta: "Por nada jovem só não vai se acustumando",
+  },
+  {
+    tipo: "absurdo",
+    palavras: ["js", "react", "java", "python", "aviao", "celular"],
+    resposta: "oque é isso? uma bruxaria nova?",
   },
   {
     tipo: "invalido",

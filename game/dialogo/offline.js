@@ -29,6 +29,7 @@ export function conversar(pergunta, npc, infos) {
     ["floresta", "monstro", "ajudar"],
     ` 
     Tem um ${infos.nome} ${
+      //Buscar uma solução melhor depois
       infos.vidaMax <= 10
         ? "Acho que é um otimo alvo para iniciantes"
         : infos.vidaMax <= 30
