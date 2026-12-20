@@ -8,7 +8,11 @@ export function adicionarAssuntoDinamico(
 ) {
   const verificarDuplicidade = npc.find((el) => el.tipo === tipo);
 
-  if (verificarDuplicidade) return;
+  if (verificarDuplicidade) {
+    verificarDuplicidade.palavras = palavrasChave;
+    verificarDuplicidade.resposta = resposta;
+    return;
+  }
 
   const newAssunto = {
     tipo: tipo,
@@ -23,7 +27,14 @@ export function conversar(pergunta, npc, infos) {
   adicionarAssuntoDinamico(
     "ajudaInfo",
     ["floresta", "monstro", "ajudar"],
-    `Tem um ${infos.nome} na floresta`,
+    ` 
+    Tem um ${infos.nome} ${
+      infos.vidaMax <= 10
+        ? "Acho que é um otimo alvo para iniciantes"
+        : infos.vidaMax <= 30
+          ? "Não Recomendo ir para a floresta a não ser que queira um desafio"
+          : "Não vá a floresta não quero ter que recolher seus restos mortais"
+    }`,
     npc,
   );
   pergunta = normalizarTexto(pergunta);
