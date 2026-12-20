@@ -1,5 +1,6 @@
 import { readConfig } from "../../components/readJson.js";
 import { clodoaldo } from "../../data/npcs/clodoaldo.js";
+import { falar } from "../../game/dialogo/dialogoGeral.js";
 import { conversar } from "../../game/dialogo/offline.js";
 import { criarChat, dialogoOnline } from "../../game/dialogo/online.js";
 import { personActive } from "../../game/player.js";
@@ -67,7 +68,7 @@ export async function dialogo(input, npc, monstro) {
         ? conversar(pergunta, npc.infos, monstro /* Informações dinamicas NPC`s */)
         : await dialogoOnline(pergunta, chat);
 
-    console.log(resposta);
+    await falar(resposta);
 
     if (tipo === "despedida") {
       break;

@@ -3,4 +3,5 @@
 *.db-shm
 *.db-journal
 *.env
+config.json
 node_modules/
