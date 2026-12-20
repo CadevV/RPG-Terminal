@@ -26,7 +26,7 @@ export function adicionarAssuntoDinamico(
 export function conversar(pergunta, npc, infos) {
   adicionarAssuntoDinamico(
     "ajudaInfo",
-    ["floresta", "monstro", "ajudar"],
+    ["floresta", "monstro", "ajudar", infos.nome, "caçar", "desafio"],
     ` 
     Tem um ${infos.nome} ${
       //Buscar uma solução melhor depois
@@ -45,7 +45,7 @@ export function conversar(pergunta, npc, infos) {
 
   for (const key of npc) {
     const encontrou = key.palavras.filter((palavra) =>
-      pergunta.includes(normalizarTexto(palavra)),
+      new RegExp(`\\b${pergunta.includes(normalizarTexto(palavra))}\\b`).test(pergunta)
     );
 
     for (const palavra of encontrou) {

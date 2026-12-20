@@ -29,12 +29,23 @@ export function verificarVitoria(player, monster) {
   }
 }
 
+function critico(dano) {
+  const test = Math.random() * (100 - 0) + 0;
+
+  if (test > 30) {
+    return Math.round(dano * 1.5);
+  } else {
+    return dano;
+  }
+}
+
 export function atacar(alvo, atacante) {
   if (alvo.vida <= 0 || atacante.vida <= 0) {
     return [0, alvo.vida];
   }
 
   let dano = 0;
+  let danoCausado = dano
 
   // Gambiarra Refatorar depois
   if (alvo.defendendo) {
@@ -48,8 +59,9 @@ export function atacar(alvo, atacante) {
         atacante.dano - alvo.defesa + Math.round(atacante.defesa * 0.9),
       );
     }
+    danoCausado = critico(dano);
 
-    alvo.vida -= dano;
+    alvo.vida -= danoCausado;
   } else {
     if (atacante.riposta) {
       dano = atacante.dano + Math.round(atacante.defesa * 0.9);
@@ -57,10 +69,13 @@ export function atacar(alvo, atacante) {
     } else {
       dano = atacante.dano;
     }
-    alvo.vida -= dano;
+
+    danoCausado = critico(dano);
+
+    alvo.vida -= danoCausado;
   }
 
-  const action = `${chalk.blue(atacante.nome)} Atacou ${chalk.red(alvo.nome)} causou ${chalk.red(dano)} pontos de dano`;
+  const action = `${chalk.blue(atacante.nome)} Atacou ${chalk.red(alvo.nome)} causou ${chalk.red(danoCausado)} pontos de dano ${danoCausado !== dano ? "Acerto Critico" : ""}`;
   registro.push(action);
 
   return [dano, alvo.vida];
@@ -73,5 +88,5 @@ export function defender(defensor) {
 
   registro.push(action);
 
-  return defensor
+  return defensor;
 }
