@@ -23,6 +23,16 @@ export function adicionarAssuntoDinamico(
   npc.push(newAssunto);
 }
 
+function sortearReposta(resposta){
+  if(!Array.isArray(resposta)){
+    return resposta
+  }
+
+  const index = Math.floor(Math.random() * resposta.length)
+
+  return resposta[index]
+}
+
 export function conversar(pergunta, npc, infos) {
   adicionarAssuntoDinamico(
     "ajudaInfo",
@@ -45,7 +55,7 @@ export function conversar(pergunta, npc, infos) {
 
   for (const key of npc) {
     const encontrou = key.palavras.filter((palavra) =>
-      new RegExp(`\\b${pergunta.includes(normalizarTexto(palavra))}\\b`).test(pergunta)
+      new RegExp(`\\b${normalizarTexto(palavra)}\\b`).test(pergunta)
     );
 
     for (const palavra of encontrou) {
@@ -57,7 +67,7 @@ export function conversar(pergunta, npc, infos) {
   }
 
   if (melhorResposta) {
-    return [melhorResposta.resposta, melhorResposta.tipo];
+    return [sortearReposta(melhorResposta.resposta), melhorResposta.tipo];
   }
 
   const naoEntendi = npc.find((el) => el.tipo === "invalido");

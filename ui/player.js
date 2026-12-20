@@ -1,5 +1,5 @@
 import chalk from "chalk";
-import { personActive } from "../game/player.js";
+import { condicaoFisica, personActive } from "../game/player.js";
 import { barra } from "../components/barraVida.js";
 
 export function exibirPlayer() {
@@ -12,6 +12,7 @@ export function exibirPlayer() {
   console.log(
     `Vida: ${personActive.vida}/${personActive.vidaMax} ${barra(personActive.vida, personActive.vidaMax)}`,
   );
+  console.log(`Condição: ${condicaoFisica(personActive.vida, personActive.vidaMax)}`)
   console.log(`Defesa: ${personActive.defesa}`);
   console.log(`Dano: ${personActive.dano}`);
   console.log(`Velocidade: ${personActive.velocidade}`);

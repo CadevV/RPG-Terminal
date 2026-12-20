@@ -2,17 +2,25 @@ export let clodoaldo = [
   {
     tipo: "saudação",
     palavras: ["bom dia", "oi", "ola"],
-    resposta: "Saudação Viajante oque te trás aqui a nossa pequena vila",
+    resposta: ["Saudação Viajante oque te trás aqui a nossa pequena vila", "Sejá rapido tenho que cuidar de uma lavoura"],
   },
   {
     tipo: "despedida",
     palavras: ["tchau", "até", "adeus", "sair"],
-    resposta: "Adeus Jovem",
+    resposta: [
+      "Adeus Jovem",
+      "até mais",
+      "A gente se vê",
+      "Cuidado na sua viagem",
+    ],
   },
   {
     tipo: "magia",
     palavras: ["mago", "magos", "magia", "feitico", "feiticeiro"],
-    resposta: "Magia? Nunca precisei disso para empunhar uma espada.",
+    resposta: [
+      "Magia? Nunca precisei disso para empunhar uma espada.",
+      "Beneficiados que nunca sofreram oque o povo sofre",
+    ],
   },
   {
     tipo: "movimento",
@@ -34,11 +42,17 @@ export let clodoaldo = [
   {
     tipo: "absurdo",
     palavras: ["js", "react", "java", "python", "aviao", "celular"],
-    resposta: "oque é isso? uma bruxaria nova?",
+    resposta: [
+      "oque é isso? uma bruxaria nova?",
+      "Está achando que estou com cara de mago por acaso?",
+    ],
   },
   {
     tipo: "invalido",
     palavras: [],
-    resposta: "Por Acaso um mago te amaldiçoou não entendi uma palavra sequer",
+    resposta: [
+      "Por Acaso um mago te amaldiçoou não entendi uma palavra sequer",
+      "Estou com cara de plalhaço com tempo pra brincadeiras?",
+    ],
   },
 ];

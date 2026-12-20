@@ -37,7 +37,8 @@ const atacanteOri = {
 };
 
 describe("atacar", () => {
-  it("Deve receber as informações e retornar o dano corretamente sem nenhuma alteração externa", () => {
+  it("Deve receber as informações e retornar o dano corretamente sem nenhuma alteração externa", (t) => {
+    t.mock.method(Math, "random", () => 0.9)
     const alvo = { ...alvoOri };
     const atacante = { ...atacanteOri };
 
@@ -46,7 +47,8 @@ describe("atacar", () => {
     assert.deepEqual([dano, vida], [atacante.dano, alvo.vidaMax - dano]);
   });
 
-  it("Deve receber as informações e retornar o dano corretamente enquanto o alvo está se defendendo", () => {
+  it("Deve receber as informações e retornar o dano corretamente enquanto o alvo está se defendendo", (t) => {
+    t.mock.method(Math, "random", () => 0.9)
     const alvo = { ...alvoOri, defendendo: true };
     const atacante = { ...atacanteOri };
 
@@ -58,7 +60,8 @@ describe("atacar", () => {
     );
   });
 
-  it("Deve receber as informações e retornar o dano corretamente enquanto o atacante está com um ataque riposta", () => {
+  it("Deve receber as informações e retornar o dano corretamente enquanto o atacante está com um ataque riposta", (t) => {
+    t.mock.method(Math, "random", () => 0.9)
     const alvo = { ...alvoOri };
     const atacante = { ...atacanteOri, riposta: true };
 
@@ -70,7 +73,8 @@ describe("atacar", () => {
     );
   });
 
-  it("Deve receber as informações e retornar o dano corretamente enquanto o atacante está com um ataque riposta enquanto o alvo esta defendendo", () => {
+  it("Deve receber as informações e retornar o dano corretamente enquanto o atacante está com um ataque riposta enquanto o alvo esta defendendo", (t) => {
+    t.mock.method(Math, "random", () => 0.9)
     const alvo = { ...alvoOri, defendendo: true };
     const atacante = { ...atacanteOri, riposta: true };
 

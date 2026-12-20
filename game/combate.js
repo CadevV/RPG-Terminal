@@ -32,7 +32,7 @@ export function verificarVitoria(player, monster) {
 function critico(dano) {
   const test = Math.random() * (100 - 0) + 0;
 
-  if (test > 30) {
+  if (test < 50) {
     return Math.round(dano * 1.5);
   } else {
     return dano;
@@ -78,7 +78,7 @@ export function atacar(alvo, atacante) {
   const action = `${chalk.blue(atacante.nome)} Atacou ${chalk.red(alvo.nome)} causou ${chalk.red(danoCausado)} pontos de dano ${danoCausado !== dano ? "Acerto Critico" : ""}`;
   registro.push(action);
 
-  return [dano, alvo.vida];
+  return [danoCausado, alvo.vida];
 }
 
 export function defender(defensor) {
