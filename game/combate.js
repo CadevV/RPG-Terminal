@@ -39,9 +39,27 @@ function critico(dano) {
   }
 }
 
+function acertar() {
+  const test = Math.random() * (100 - 0) + 0;
+
+  if (test <= 90){
+    return true
+  } else {
+    return false
+  }
+}
+
 export function atacar(alvo, atacante) {
   if (alvo.vida <= 0 || atacante.vida <= 0) {
     return [0, alvo.vida];
+  }
+
+  const acertou = acertar()
+
+  if(!acertou){
+    const action = `${chalk.red(atacante.nome)} Errou o ataque`
+    registro.push(action)
+    return [0, alvo.vida]
   }
 
   let dano = 0;
