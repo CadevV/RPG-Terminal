@@ -69,6 +69,7 @@ export async function dialogo(input, npc, monstro) {
         : await dialogoOnline(pergunta, chat);
 
     await falar(resposta);
+    console.log()
 
     if (tipo === "despedida") {
       break;

@@ -4,6 +4,7 @@ import { db } from "./database/connection.js";
 import { continuePerson } from "./ui/interfaces/continuePerson.js";
 import { menu } from "./ui/interfaces/menu.js";
 import { configs } from "./ui/interfaces/configs.js";
+import { narrativa } from "./ui/narrativaWindow.js";
 
 console.clear();
 
@@ -11,6 +12,8 @@ const input = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
 });
+
+await narrativa(input, ["Ola bem vindo ao RPG TERMINAL","O foco aqui é liberdade total", "Mate, roube, conquiste, sobreviva seu limite é voçê"])
 
 while (true) {
   console.log(`${`=`.repeat(10)} INICIO ${`=`.repeat(10)} `);

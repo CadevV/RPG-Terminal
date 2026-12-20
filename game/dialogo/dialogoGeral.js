@@ -20,6 +20,4 @@ export async function falar(texto) {
       await velocidadeFala(velocidade);
     }
   }
-
-  console.log();
 }
