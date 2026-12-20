@@ -1,6 +1,31 @@
 import { normalizarTexto } from "../../components/normalizarTexto.js";
 
-export function conversar(pergunta, npc) {
+export function adicionarAssuntoDinamico(
+  tipo /* Topico (String) */,
+  palavrasChave /* As palavras que acionam a conversa (Array de String) */,
+  resposta /* Resposta que o npc dá (String) */,
+  npc /* Objeto do npc (Array de Object) */,
+) {
+  const verificarDuplicidade = npc.find((el) => el.tipo === tipo);
+
+  if (verificarDuplicidade) return;
+
+  const newAssunto = {
+    tipo: tipo,
+    palavras: palavrasChave,
+    resposta: resposta,
+  };
+
+  npc.push(newAssunto);
+}
+
+export function conversar(pergunta, npc, infos) {
+  adicionarAssuntoDinamico(
+    "ajudaInfo",
+    ["floresta", "monstro", "ajudar"],
+    `Tem um ${infos.nome} na floresta`,
+    npc,
+  );
   pergunta = normalizarTexto(pergunta);
 
   let maiorPontuacao = 0;

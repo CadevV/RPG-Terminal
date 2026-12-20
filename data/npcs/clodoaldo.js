@@ -1,4 +1,4 @@
-export const clodoaldo = [
+export let clodoaldo = [
   {
     tipo: "saudação",
     palavras: ["bom dia", "oi", "ola"],

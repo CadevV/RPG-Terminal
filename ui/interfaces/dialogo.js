@@ -64,7 +64,7 @@ export async function dialogo(input, npc, monstro) {
 
     const [resposta, tipo] =
       modoEscolhido.dialogo === "offline"
-        ? conversar(pergunta, npc.infos)
+        ? conversar(pergunta, npc.infos, monstro /* Informações dinamicas NPC`s */)
         : await dialogoOnline(pergunta, chat);
 
     console.log(resposta);
