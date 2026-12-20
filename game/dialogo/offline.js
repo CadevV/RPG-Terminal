@@ -36,15 +36,15 @@ function sortearReposta(resposta){
 export function conversar(pergunta, npc, infos) {
   adicionarAssuntoDinamico(
     "ajudaInfo",
-    ["floresta", "monstro", "ajudar", infos.nome, "caçar", "desafio"],
+    ["monstro", "ajudar", infos.nome, "caçar", "desafio", infos.local],
     ` 
     Tem um ${infos.nome} ${
       //Buscar uma solução melhor depois
       infos.vidaMax <= 10
         ? "Acho que é um otimo alvo para iniciantes"
         : infos.vidaMax <= 30
-          ? "Não Recomendo ir para a floresta a não ser que queira um desafio"
-          : "Não vá a floresta não quero ter que recolher seus restos mortais"
+          ? `Não Recomendo ir para a ${infos.local} a não ser que queira um desafio`
+          : `Não vá a ${infos.local} não quero ter que recolher seus restos mortais`
     }`,
     npc,
   );

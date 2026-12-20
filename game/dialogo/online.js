@@ -47,7 +47,7 @@ export function criarChat(npc, person, monstro) {
         - Não presuma informações sobre o jogador que não foram fornecidas ou reveladas durante a conversa.
 
         INFORMAÇÕES ADQUIRIVEIS (Depedendo se o jogador agradar o npc ele pode soltar essa informação ou item para ajudar)
-        -O Monstro que está na floresta é o ${monstro.nome}
+        -O Monstro que está na ${monstro.local} é o ${monstro.nome}
         `,
       maxOutputTokens: 150,
       responseMimeType: "application/json",
