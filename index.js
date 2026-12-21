@@ -13,7 +13,11 @@ const input = readline.createInterface({
   output: process.stdout,
 });
 
-await narrativa(input, ["Ola bem vindo ao RPG TERMINAL","O foco aqui é liberdade total", "Mate, roube, conquiste, sobreviva seu limite é voçê"])
+await narrativa(input, [
+  "Ola bem vindo ao RPG TERMINAL",
+  "O foco aqui é liberdade total",
+  "Mate, roube, conquiste, sobreviva seu limite é você",
+]);
 
 while (true) {
   console.log(`${`=`.repeat(10)} INICIO ${`=`.repeat(10)} `);
@@ -39,7 +43,7 @@ while (true) {
     }
   } else if (page === "3") {
     console.log("Entrando...");
-    await configs(input)
+    await configs(input);
   } else if (page == "4") {
     console.log("Saindo...");
     process.exit(0);
