@@ -86,3 +86,35 @@ export function excluirItem(idUsuario, idItem, quantidadeItem) {
     ).run(idItem, idUsuario);
   }
 }
+
+export function equiparItem(idItem, idUsuario) {
+  const guardado = db.prepare(`
+    SELECT * FROM tbInventario
+    WHERE idItem = ? AND idUsuario = ? AND equipado = 0
+  `).get(idItem, idUsuario);
+
+  if (!guardado) return "Item indisponivel";
+
+  db.exec("BEGIN");
+
+  try {
+    excluirItem(idUsuario, idItem, 1);
+
+    db.prepare(`
+      INSERT INTO tbInventario
+      (idUsuario, idItem, quantidade, equipado)
+      VALUES (?, ?, 1, 1)
+      ON CONFLICT (idUsuario, idItem, equipado)
+      DO UPDATE SET quantidade = quantidade + 1
+    `).run(idUsuario, idItem);
+
+    db.exec("COMMIT");
+
+    return true;
+  } catch (erro) {
+    db.exec("ROLLBACK");
+    console.log(erro.message);
+
+    return false;
+  }
+}
