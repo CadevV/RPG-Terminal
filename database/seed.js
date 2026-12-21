@@ -1,7 +1,7 @@
 import { itens } from "../data/itens.js";
 import { db } from "./connection.js";
 
-const stmt =db.prepare(`
+const stmt = db.prepare(`
     INSERT INTO tbItem (nome, descricao, tipo, raridade, bonusDano, bonusVelocidade, bonusVida, bonusVidaMax, bonusDefesa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (nome) DO NOTHING
 `);
 
