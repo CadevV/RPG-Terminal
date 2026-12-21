@@ -12,107 +12,131 @@ export function verificarItemExistente(idItem) {
 
 export function carregarInventario(idUsuario) {
   const inventario = db
-    .prepare(
-      "SELECT * FROM tbInventario INNER JOIN tbItem ON tbInventario.idItem = tbItem.id WHERE idUsuario = ?",
-    )
+    .prepare(`
+      SELECT tbInventario.id AS idInventario, 
+             tbInventario.idUsuario,
+             tbInventario.idItem,
+             tbInventario.quantidade,
+             tbInventario.equipado,
+             tbItem.*
+      FROM tbInventario
+      INNER JOIN tbItem ON tbInventario.idItem = tbItem.id
+      WHERE idUsuario = ?
+    `)
     .all(idUsuario);
 
   return inventario;
 }
 
-export function darItem(idPerson, idItem, quantidadeItem) {
+export function darItem(idUsuario, idItem, quantidadeItem, equipado = 0) {
   if (!Number.isInteger(quantidadeItem) || quantidadeItem <= 0) {
-    return "Quantidade Invalida";
+    return false;
   }
+
+  if (![0, 1].includes(equipado)) return false;
 
   const verificar = verificarItemExistente(idItem);
 
-  if (!verificar.condicao) {
-    return verificar.id;
-  }
+  if (!verificar.condicao) return false;
 
   const verificarInventario = db
-    .prepare(
-      `SELECT * FROM tbInventario WHERE idItem = ? AND idUsuario = ? AND equipado = 0`,
-    )
-    .get(idItem, idPerson);
+    .prepare(`
+      SELECT * FROM tbInventario
+      WHERE idItem = ? AND idUsuario = ? AND equipado = ?
+    `)
+    .get(idItem, idUsuario, equipado);
+
+  if ((verificarInventario?.quantidade ?? 0) + quantidadeItem > 999) {
+    return false;
+  }
 
   if (verificarInventario) {
-    const query = db.prepare(
-      `UPDATE tbInventario SET quantidade = quantidade + ? WHERE idItem = ? AND idUsuario = ? AND equipado = 0`,
-    );
+    const query = db.prepare(`
+      UPDATE tbInventario
+      SET quantidade = quantidade + ?
+      WHERE idItem = ? AND idUsuario = ? AND equipado = ?
+    `);
 
-    query.run(quantidadeItem, idItem, idPerson);
+    query.run(quantidadeItem, idItem, idUsuario, equipado);
   } else {
-    const query = db.prepare(
-      `INSERT INTO tbInventario (idUsuario, idItem, quantidade) VALUES (?, ?, ?)`,
-    );
+    const query = db.prepare(`
+      INSERT INTO tbInventario
+      (idUsuario, idItem, quantidade, equipado)
+      VALUES (?, ?, ?, ?)
+    `);
 
-    query.run(idPerson, idItem, quantidadeItem);
+    query.run(idUsuario, idItem, quantidadeItem, equipado);
   }
+
+  return true;
 }
 
-export function excluirItem(idUsuario, idItem, quantidadeItem) {
+export function excluirItem(idUsuario, idItem, quantidadeItem, equipado = 0) {
   if (!Number.isInteger(quantidadeItem) || quantidadeItem <= 0) {
-    return "Quantidade Invalida";
+    return false;
   }
+
+  if (![0, 1].includes(equipado)) return false;
+
   const verificar = verificarItemExistente(idItem);
 
-  if (!verificar.condicao) {
-    return verificar.id;
-  }
+  if (!verificar.condicao) return false;
 
   const verificarInventario = db
-    .prepare(
-      `SELECT * FROM tbInventario WHERE idItem = ? AND idUsuario = ? AND equipado = 0`,
-    )
-    .get(idItem, idUsuario);
+    .prepare(`
+      SELECT * FROM tbInventario
+      WHERE idItem = ? AND idUsuario = ? AND equipado = ?
+    `)
+    .get(idItem, idUsuario, equipado);
 
-  if (!verificarInventario) return;
+  if (!verificarInventario) return false;
 
   if (verificarInventario.quantidade < quantidadeItem) {
-    return "Item Insuficientes";
+    return false;
   }
 
   if (verificarInventario.quantidade - quantidadeItem > 0) {
-    const query = db.prepare(
-      `UPDATE tbInventario SET quantidade = quantidade - ? WHERE idItem = ? AND idUsuario = ? AND equipado = 0`,
-    );
+    const query = db.prepare(`
+      UPDATE tbInventario
+      SET quantidade = quantidade - ?
+      WHERE idItem = ? AND idUsuario = ? AND equipado = ?
+    `);
 
-    query.run(quantidadeItem, idItem, idUsuario);
-  } else if (verificarInventario.quantidade - quantidadeItem === 0) {
-    db.prepare(
-      "DELETE FROM tbInventario WHERE idItem = ? AND idUsuario = ? AND equipado = 0",
-    ).run(idItem, idUsuario);
+    query.run(quantidadeItem, idItem, idUsuario, equipado);
+  } else {
+    db.prepare(`
+      DELETE FROM tbInventario
+      WHERE idItem = ? AND idUsuario = ? AND equipado = ?
+    `).run(idItem, idUsuario, equipado);
   }
+
+  return true;
 }
 
-export function equiparItem(idItem, idUsuario) {
-  const guardado = db.prepare(`
-    SELECT * FROM tbInventario
-    WHERE idItem = ? AND idUsuario = ? AND equipado = 0
-  `).get(idItem, idUsuario);
+export function alterarEquipamento(idUsuario, idItem, equipado) {
+  if (![0, 1].includes(equipado)) return false;
 
-  if (!guardado) return "Item indisponivel";
+  const origem = 1 - equipado;
 
   db.exec("BEGIN");
 
   try {
-    excluirItem(idUsuario, idItem, 1);
+    if (!excluirItem(idUsuario, idItem, 1, origem)) {
+      db.exec("ROLLBACK");
+      return false;
+    }
 
-    db.prepare(`
-      INSERT INTO tbInventario
-      (idUsuario, idItem, quantidade, equipado)
-      VALUES (?, ?, 1, 1)
-      ON CONFLICT (idUsuario, idItem, equipado)
-      DO UPDATE SET quantidade = quantidade + 1
-    `).run(idUsuario, idItem);
+    if (!darItem(idUsuario, idItem, 1, equipado)) {
+      db.exec("ROLLBACK");
+      return false;
+    }
 
     db.exec("COMMIT");
 
     return true;
   } catch (erro) {
     db.exec("ROLLBACK");
+
     console.log(erro.message);
 
     return false;
