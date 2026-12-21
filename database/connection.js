@@ -35,15 +35,17 @@ db.exec(`
 db.exec(`
     CREATE TABLE IF NOT EXISTS tbItem(
         id INTEGER PRIMARY KEY,
-        nome TEXT NOT NULL,
+        nome TEXT NOT NULL UNIQUE,
         descricao TEXT NOT NULL,
         tipo TEXT NOT NULL,
+        raridade TEXT NOT NULL DEFAULT 'comum',
         bonusDano INTEGER NOT NULL DEFAULT 0,
         bonusVida INTEGER NOT NULL DEFAULT 0,
         bonusVidaMax INTEGER NOT NULL DEFAULT 0,
         bonusDefesa INTEGER NOT NULL DEFAULT 0,
         bonusVelocidade INTEGER NOT NULL DEFAULT 0,
-        CHECK (tipo IN ('armadura', 'armaMarcial', 'armaDistancia', 'pocao'))
+        CHECK (tipo IN ('armadura', 'armaMarcial', 'armaDistancia', 'pocao')),
+        CHECK (raridade IN ('comum', 'incomum', 'raro', 'epico', 'mitico', 'lendario'))
     )    
 `)
 

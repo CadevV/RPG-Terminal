@@ -6,7 +6,7 @@ export async function narrativa(input, textos){
     limparTela()
     for(const i of textos){
         console.log()
-        await falar(i.toUpperCase())
+        await falar(i.toUpperCase() + "...")
         await enterContinue(input)
     }
     limparTela()
