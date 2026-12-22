@@ -6,7 +6,7 @@ export function drop(monstro) {
 
     for(const itens of monstro.drop ?? []){
         if(itens.chance >= teste){
-            const itemDrop = catalogo.find(el => el.nome === itens.nome)
+            const itemDrop = catalogo.find(el => el.item === itens.nome)
             if (!itemDrop) continue;
             darItem(personActive.id, itemDrop.id, 1)
         }

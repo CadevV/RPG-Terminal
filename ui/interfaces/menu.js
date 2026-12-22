@@ -5,7 +5,7 @@ import { configs } from "./configs.js";
 import { escolhaNpc } from "./dialogo.js";
 import { inventario } from "./inventario.js";
 
-let id = 1 
+let id = 1;
 const pages = [
   {
     nome: "Batalhar",
@@ -16,13 +16,16 @@ const pages = [
   { nome: "Inventario", id, action: inventario, break: false, userParam: true },
   { nome: "Salvar", id, action: saveDatabase, break: false },
   { nome: "Conversar", id, action: escolhaNpc, break: false },
-  { nome: "Configurações", id, action: configs, break: false},
+  { nome: "Configurações", id, action: configs, break: false },
   { nome: "Sair", id, action: () => console.log("Saindo..."), break: true },
 ];
 
-pages.map(el => el.id = id++)
+pages.map((el) => (el.id = id++));
 
 export async function menu(input) {
+  if (personActive.id === null) {
+    saveDatabase();
+  }
   let monstro = selectMonster();
 
   console.log(`${"=".repeat(10)}RPG${"=".repeat(10)}`);
