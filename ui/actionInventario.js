@@ -21,6 +21,10 @@ export async function actionItem(input, item) {
 
         const achar = action.find(el => el.id === Number(selecionarAcao))
 
+        if(!achar){
+            return
+        }
+
         if(achar.break){
             break
         }

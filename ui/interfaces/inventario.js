@@ -20,14 +20,13 @@ function corRaridade(raridade) {
 }
 
 export async function inventario(input, personagem) {
-  const inv = carregarInventario(personagem.id).map((el, index) => ({
-    ...el,
-    idLocal: index + 1,
-  }));
-
   limparTela();
 
   while (true) {
+    const inv = carregarInventario(personagem.id).map((el, index) => ({
+      ...el,
+      idLocal: index + 1,
+    }));
     console.log(`${"=".repeat(30)}INVENTARIO${"=".repeat(30)}`);
 
     for (const item of inv) {
