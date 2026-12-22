@@ -1,8 +1,9 @@
 import { selectMonster } from "../../game/combate.js";
-import { saveDatabase } from "../../game/player.js";
+import { personActive, saveDatabase } from "../../game/player.js";
 import { combate } from "./combate.js";
 import { configs } from "./configs.js";
 import { escolhaNpc } from "./dialogo.js";
+import { inventario } from "./inventario.js";
 
 let id = 1 
 const pages = [
@@ -12,7 +13,7 @@ const pages = [
     action: combate,
     break: false,
   },
-  { nome: "Inventario", id, action: () => console.log("Legal Inventario"), break: false },
+  { nome: "Inventario", id, action: inventario, break: false, userParam: true },
   { nome: "Salvar", id, action: saveDatabase, break: false },
   { nome: "Conversar", id, action: escolhaNpc, break: false },
   { nome: "Configurações", id, action: configs, break: false},
@@ -33,7 +34,7 @@ export async function menu(input) {
     const page = await input.question("Selecione: ");
     const selected = pages.find((el) => el.id === Number(page));
     if (selected) {
-      await selected.action(input, monstro);
+      await selected.action(input, selected.userParam ? personActive : monstro);
       if (monstro.vida <= 0) {
         monstro = selectMonster();
       }

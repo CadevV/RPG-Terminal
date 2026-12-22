@@ -1,5 +1,5 @@
 import { db } from "../database/connection.js";
-import { calcularBonusEquipamentos } from "./inventario.js";
+import { calcularBonusEquipamentos, darItem } from "./inventario.js";
 
 export const personActive = {
   id: null,
