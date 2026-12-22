@@ -6,6 +6,7 @@ import {
   limparRegistro,
   verificarVitoria,
 } from "../../game/combate.js";
+import { drop } from "../../game/dropMonster.js";
 import { personActive } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
@@ -114,6 +115,10 @@ export async function combate(input, monstro) {
   }
 
   const result = verificarVitoria(personActive, monstro);
+
+  if(result === "player"){
+    drop(monstro)
+  }
 
   console.log(`o ${result} Ganhou`);
 }

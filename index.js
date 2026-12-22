@@ -1,4 +1,5 @@
 import readline from "node:readline/promises";
+import "./database/seed.js";
 import { createPerson } from "./ui/interfaces/createPerson.js";
 import { db } from "./database/connection.js";
 import { continuePerson } from "./ui/interfaces/continuePerson.js";

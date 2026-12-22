@@ -1,6 +1,6 @@
 import { db } from "../database/connection.js";
 
-const catalogo = db.prepare(`SELECT * FROM tbItem`).all();
+export const catalogo = db.prepare(`SELECT * FROM tbItem`).all();
 
 export function verificarItemExistente(idItem) {
   const item = catalogo.find((el) => el.id === idItem);

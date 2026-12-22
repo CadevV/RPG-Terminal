@@ -7,6 +7,7 @@ export const monstros = [
     velocidade: 2,
     local: "Floresta",
     desc: "Um Javali Gordo com pelagem preta",
+    drop: [{item: "Espada de madeira", chance: 1}],
   },
   {
     nome: "Lobo",
@@ -16,6 +17,7 @@ export const monstros = [
     velocidade: 3,
     local: "Floresta",
     desc: "Um Lobo Feroz com caninos avantajados",
+    drop: [{item: "Espada de madeira", chance: 1}],
   },
   {
     nome: "Goblin",
@@ -25,6 +27,7 @@ export const monstros = [
     velocidade: 6,
     local: "Caverna",
     desc: "Um Humanoid verde e asquerozo com uma simples adaga na mão e um olhar de malicia",
+    drop: [{item: "Espada de madeira", chance: 1}],
   },
   {
     nome: "Ogro",
