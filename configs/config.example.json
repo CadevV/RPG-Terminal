@@ -1,4 +1,5 @@
 {
     "dialogo": "offline",
-    "apiKey": "Nenhuma Chave de api cadastrada"
+    "apiKey": "Nenhuma Chave de api cadastrada",
+    "narrativa": "on"
 }

@@ -46,3 +46,23 @@ export async function alterarDialogo(input, state) {
 
   return true;
 }
+
+export async function narrativa(input, state) {
+  if (state === false) {
+    return true;
+  }
+  const verificar = existsSync("./.env");
+
+  if (!verificar) {
+    return false;
+  }
+  const conteudo = readFileSync("./.env", "utf8");
+
+  const [chave, valor] = conteudo.split("=");
+
+  if (!valor?.trim()) {
+    return false;
+  }
+
+  return true;
+}

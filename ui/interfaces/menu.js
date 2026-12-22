@@ -4,18 +4,22 @@ import { combate } from "./combate.js";
 import { configs } from "./configs.js";
 import { escolhaNpc } from "./dialogo.js";
 
+let id = 1 
 const pages = [
   {
     nome: "Batalhar",
-    id: 1,
+    id,
     action: combate,
     break: false,
   },
-  { nome: "Salvar", id: 2, action: saveDatabase, break: false },
-  { nome: "Conversar", id: 3, action: escolhaNpc, break: false },
-  { nome: "Configurações", id: 4, action: configs, break: false},
-  { nome: "Sair", id: 5, action: () => console.log("Saindo..."), break: true },
+  { nome: "Inventario", id, action: () => console.log("Legal Inventario"), break: false },
+  { nome: "Salvar", id, action: saveDatabase, break: false },
+  { nome: "Conversar", id, action: escolhaNpc, break: false },
+  { nome: "Configurações", id, action: configs, break: false},
+  { nome: "Sair", id, action: () => console.log("Saindo..."), break: true },
 ];
+
+pages.map(el => el.id = id++)
 
 export async function menu(input) {
   let monstro = selectMonster();
