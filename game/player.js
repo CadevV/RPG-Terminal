@@ -1,4 +1,5 @@
 import { db } from "../database/connection.js";
+import { calcularBonusEquipamentos } from "./inventario.js";
 
 export const personActive = {
   id: null,
@@ -11,22 +12,63 @@ export const personActive = {
   dano: 0,
   defesa: 0,
   velocidade: 0,
+  atributosBase: {
+    dano: 0,
+    defesa: 0,
+    vidaMax: 0,
+    velocidade: 0,
+  },
 
   //Variables in-game
   defendendo: false,
   riposta: false,
 };
 
+export function atualizarAtributos() {
+  const equipamentos = calcularBonusEquipamentos(personActive.id ?? 0);
+  /*
+  Equipamentos retorna:
+  {
+    bonusDano: 0,
+    bonusVida: 0,
+    bonusVidaMax: 0,
+    bonusDefesa: 0,
+    bonusVelocidade: 0
+  }
+  */
+
+  personActive.dano = personActive.atributosBase.dano + equipamentos.bonusDano;
+
+  personActive.vidaMax =
+    personActive.atributosBase.vidaMax + equipamentos.bonusVidaMax;
+
+  personActive.velocidade =
+    personActive.atributosBase.velocidade + equipamentos.bonusVelocidade;
+    
+  personActive.defesa =
+    personActive.atributosBase.defesa + equipamentos.bonusDefesa;
+
+  personActive.vida = Math.min(personActive.vida, personActive.vidaMax);
+}
+
 export function montarPersonagem(nome, classe) {
   personActive.id = null;
   ((personActive.nome = nome), (personActive.classe = classe.nome));
-  ((personActive.vida = classe.life), (personActive.dano = classe.dmg));
-  ((personActive.vidaMax = classe.lifeMax), (personActive.defesa = classe.def));
-  personActive.velocidade = classe.velocidade;
+  ((personActive.vida = classe.life),
+    (personActive.atributosBase.dano = classe.dmg));
+  ((personActive.atributosBase.vidaMax = classe.lifeMax),
+    (personActive.atributosBase.defesa = classe.def));
+  personActive.atributosBase.velocidade = classe.velocidade;
+  atualizarAtributos();
 }
 
 export function carregarPersonagem(person) {
   Object.assign(personActive, person);
+  personActive.atributosBase.dano = person.dano;
+  personActive.atributosBase.velocidade = person.velocidade;
+  personActive.atributosBase.vidaMax = person.vidaMax;
+  personActive.atributosBase.defesa = person.defesa;
+  atualizarAtributos();
 }
 
 export function saveDatabase() {
@@ -47,10 +89,10 @@ export function saveDatabase() {
     personActive.nome,
     personActive.classe,
     personActive.vida,
-    personActive.vidaMax,
-    personActive.dano,
-    personActive.defesa,
-    personActive.velocidade,
+    personActive.atributosBase.vidaMax,
+    personActive.atributosBase.dano,
+    personActive.atributosBase.defesa,
+    personActive.atributosBase.velocidade,
     personActive.id,
   );
 
@@ -62,10 +104,10 @@ export function saveDatabase() {
       personActive.nome,
       personActive.classe,
       personActive.vida,
-      personActive.vidaMax,
-      personActive.dano,
-      personActive.defesa,
-      personActive.velocidade,
+      personActive.atributosBase.vidaMax,
+      personActive.atributosBase.dano,
+      personActive.atributosBase.defesa,
+      personActive.atributosBase.velocidade,
     );
 
     personActive.id = result.id;
