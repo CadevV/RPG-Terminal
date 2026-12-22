@@ -12,7 +12,8 @@ export function verificarItemExistente(idItem) {
 
 export function carregarInventario(idUsuario) {
   const inventario = db
-    .prepare(`
+    .prepare(
+      `
       SELECT tbInventario.id AS idInventario, 
              tbInventario.idUsuario,
              tbInventario.idItem,
@@ -22,7 +23,8 @@ export function carregarInventario(idUsuario) {
       FROM tbInventario
       INNER JOIN tbItem ON tbInventario.idItem = tbItem.id
       WHERE idUsuario = ?
-    `)
+    `,
+    )
     .all(idUsuario);
 
   return inventario;
@@ -40,10 +42,12 @@ export function darItem(idUsuario, idItem, quantidadeItem, equipado = 0) {
   if (!verificar.condicao) return false;
 
   const verificarInventario = db
-    .prepare(`
+    .prepare(
+      `
       SELECT * FROM tbInventario
       WHERE idItem = ? AND idUsuario = ? AND equipado = ?
-    `)
+    `,
+    )
     .get(idItem, idUsuario, equipado);
 
   if ((verificarInventario?.quantidade ?? 0) + quantidadeItem > 999) {
@@ -83,10 +87,12 @@ export function excluirItem(idUsuario, idItem, quantidadeItem, equipado = 0) {
   if (!verificar.condicao) return false;
 
   const verificarInventario = db
-    .prepare(`
+    .prepare(
+      `
       SELECT * FROM tbInventario
       WHERE idItem = ? AND idUsuario = ? AND equipado = ?
-    `)
+    `,
+    )
     .get(idItem, idUsuario, equipado);
 
   if (!verificarInventario) return false;
@@ -104,10 +110,12 @@ export function excluirItem(idUsuario, idItem, quantidadeItem, equipado = 0) {
 
     query.run(quantidadeItem, idItem, idUsuario, equipado);
   } else {
-    db.prepare(`
+    db.prepare(
+      `
       DELETE FROM tbInventario
       WHERE idItem = ? AND idUsuario = ? AND equipado = ?
-    `).run(idItem, idUsuario, equipado);
+    `,
+    ).run(idItem, idUsuario, equipado);
   }
 
   return true;
@@ -117,6 +125,22 @@ export function alterarEquipamento(idUsuario, idItem, equipado) {
   if (![0, 1].includes(equipado)) return false;
 
   const origem = 1 - equipado;
+
+  if (equipado === 1) {
+    const inventario = carregarInventario(idUsuario);
+
+    const item = inventario.find(
+      (item) => item.idItem === idItem && item.equipado === 0,
+    );
+
+    if (!item || item.tipo === "pocao") return false;
+
+    const tipoOcupado = inventario.some(
+      (i) => i.tipo === item.tipo && i.equipado === 1,
+    );
+
+    if (tipoOcupado) return false;
+  }
 
   db.exec("BEGIN");
 
@@ -141,4 +165,19 @@ export function alterarEquipamento(idUsuario, idItem, equipado) {
 
     return false;
   }
+}
+
+export function calcularBonusEquipamentos(idUsuario) {
+  return db.prepare(`
+    SELECT
+      COALESCE(SUM(tbItem.bonusDano * tbInventario.quantidade), 0) AS bonusDano,
+      COALESCE(SUM(tbItem.bonusVida * tbInventario.quantidade), 0) AS bonusVida,
+      COALESCE(SUM(tbItem.bonusVidaMax * tbInventario.quantidade), 0) AS bonusVidaMax,
+      COALESCE(SUM(tbItem.bonusDefesa * tbInventario.quantidade), 0) AS bonusDefesa,
+      COALESCE(SUM(tbItem.bonusVelocidade * tbInventario.quantidade), 0) AS bonusVelocidade
+    FROM tbInventario
+    INNER JOIN tbItem ON tbInventario.idItem = tbItem.id
+    WHERE tbInventario.idUsuario = ?
+    AND tbInventario.equipado = 1
+  `).get(idUsuario);
 }
