@@ -2,7 +2,7 @@ import chalk from "chalk";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { patchConfig, readConfig } from "../../components/readJson.js";
-import { alterarDialogo, getApiKey, narrativa } from "../../game/cadastroConfigs.js";
+import { alterarDialogo, genericConfig, getApiKey } from "../../game/cadastroConfigs.js";
 
 export async function configs(input) {
   do {
@@ -41,7 +41,7 @@ export async function configs(input) {
           { nome: "on", estado: true },
           { nome: "off", estado: false },
         ],
-        data: narrativa,
+        data: genericConfig,
       },
     ];
     limparTela();
