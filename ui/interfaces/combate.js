@@ -117,7 +117,14 @@ export async function combate(input, monstro) {
   const result = verificarVitoria(personActive, monstro);
 
   if(result === "player"){
-    drop(monstro)
+    const dropou = drop(monstro)
+    console.log(`${monstro.nome} ${!dropou ? "Não dropou nada" : "Dropou um item"}`)
+    if(dropou){
+      console.log("Dropou: ")
+      for(const drop of dropou){
+        console.log(drop)
+      }
+    }
   }
 
   console.log(`o ${result} Ganhou`);
