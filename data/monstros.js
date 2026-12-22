@@ -7,7 +7,10 @@ export const monstros = [
     velocidade: 2,
     local: "Floresta",
     desc: "Um Javali Gordo com pelagem preta",
-    drop: [{item: "Espada de madeira", chance: 1}],
+    drop: [
+      { item: "Armadura de couro leve batido", chance: 0.30 },
+      { item: "Espada de madeira", chance: 0.20 },
+    ],
   },
   {
     nome: "Lobo",
@@ -17,7 +20,10 @@ export const monstros = [
     velocidade: 3,
     local: "Floresta",
     desc: "Um Lobo Feroz com caninos avantajados",
-    drop: [{item: "Espada de madeira", chance: 1}],
+    drop: [
+      { item: "Espada de madeira", chance: 0.30 },
+      { item: "Arco Simples Usado", chance: 0.25 },
+    ],
   },
   {
     nome: "Goblin",
@@ -27,7 +33,10 @@ export const monstros = [
     velocidade: 6,
     local: "Caverna",
     desc: "Um Humanoid verde e asquerozo com uma simples adaga na mão e um olhar de malicia",
-    drop: [{item: "Espada de madeira", chance: 1}],
+    drop: [
+      { item: "Arco Simples Usado", chance: 0.25 },
+      { item: "Espada de madeira", chance: 0.35 },
+    ],
   },
   {
     nome: "Ogro",
@@ -36,7 +45,7 @@ export const monstros = [
     dano: 8,
     velocidade: 5,
     local: "Caverna",
-    desc: "Um Humanoid Gigantesco com uma cor escura uma clava com espinhos musculos definidos e um rosto amedrontador"
+    desc: "Um Humanoid Gigantesco com uma cor escura uma clava com espinhos musculos definidos e um rosto amedrontador",
   },
   {
     nome: "Ciclope",

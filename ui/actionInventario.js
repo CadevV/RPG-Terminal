@@ -4,10 +4,6 @@ import { exibirErro } from "./erro.js";
 import { limparTela } from "./limparTela.js";
 
 export async function actionItem(input, item) {
-  if (personActive.id === null) {
-    saveDatabase();
-  }
-  
   limparTela();
 
   let action = [
