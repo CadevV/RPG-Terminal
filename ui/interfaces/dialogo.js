@@ -82,7 +82,7 @@ export async function dialogo(input, npc, monstro) {
       insultado++
     }
 
-    if (tipo === "despedida" || insultado > 2) {
+    if (tipo === "despedida" || insultado > npc.emocional.insultado) {
       break;
     }
   } while (true);

@@ -12,5 +12,6 @@ export const npcs = [
     lore: "./lore/npcs/clodoaldo.md",
     regiao: "vila",
     local: "lavoura",
+    emocional: {insultado: 2}
   },
 ];

@@ -34,8 +34,8 @@ function sortearReposta(resposta){
 }
 
 export function conversar(pergunta, npc, infos) {
-  npc.seed(infos) // adiciona os assuntos dinamicos
-  
+  npc.seed?.(infos) // adiciona os assuntos dinamicos
+
   pergunta = normalizarTexto(pergunta);
 
   let maiorPontuacao = 0;
