@@ -58,6 +58,7 @@ export async function dialogo(input, npc, monstro) {
 
   console.log(npc.descricao);
 
+  let insultado = 0
   do {
     console.log(" ");
 
@@ -71,7 +72,11 @@ export async function dialogo(input, npc, monstro) {
     await falar(resposta);
     console.log()
 
-    if (tipo === "despedida") {
+    if(tipo === "ofendido"){
+      insultado++
+    }
+
+    if (tipo === "despedida" || insultado > 2) {
       break;
     }
   } while (true);
