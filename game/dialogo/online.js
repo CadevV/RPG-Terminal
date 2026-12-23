@@ -12,7 +12,7 @@ export function criarChat(npc, person, monstro) {
 
   const chat = ai.chats.create({
     config: {
-      systemInstruction: `${lore} ${npc.contextoOnline?.(person, monstro)}`,
+      systemInstruction: `${lore} ${npc.contextoOnline?.(person, monstro) ?? ""}`,
       maxOutputTokens: 150,
       responseMimeType: "application/json",
       responseSchema: {
@@ -35,7 +35,7 @@ export function criarChat(npc, person, monstro) {
   return chat;
 }
 
-export async function dialogoOnline(pergunta, chat) {
+export async function dialogoOnline(pergunta, chat, npc) {
   try {
     const resposta = await chat.sendMessage({
       message: pergunta,
@@ -45,6 +45,6 @@ export async function dialogoOnline(pergunta, chat) {
 
     return [dados.resposta, dados.tipo];
   } catch {
-    return ["Calma Jovem fala mais devegar", "invalido"];
+    return [npc?.erroOnline ?? "Calma Devagar", "invalido"];
   }
 }

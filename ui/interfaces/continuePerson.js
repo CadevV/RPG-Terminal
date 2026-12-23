@@ -1,3 +1,4 @@
+import chalk from "chalk";
 import { db } from "../../database/connection.js";
 import { carregarPersonagem, montarPersonagem } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
@@ -21,7 +22,7 @@ export async function continuePerson(input) {
   const info = verify.all();
   console.log("Saves");
 
-  info.map((el) => console.log(`[${el.id}] - Nome: ${el.nome}`));
+  info.map((el) => console.log(`[${el.id}] - Nome: ${el.nome} | [${el.vida > 0 ? chalk.greenBright("vivo") : chalk.redBright("morto")}] | ${el.classe}`));
   console.log("[-1] - SAIR");
 
   while (true) {
