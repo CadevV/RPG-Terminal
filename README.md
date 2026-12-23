@@ -14,6 +14,8 @@ Todo caminho é caminho, basta o player escolher.
 - Inventário Persistente
 - Sistema de Equipamentos
 - Sistema de Drop de Itens
+- Exploração
+- Localização de NPCs
 - Configurações
 
 ## Classes
@@ -38,6 +40,29 @@ JAVALI
 
 ```
 CLODOALDO
+ANA
+```
+
+# EXPLORAÇÃO
+
+O jogador pode explorar diferentes locais dentro da vila, encontrar NPCs e descobrir informações sobre o mundo através de conversas.
+
+Cada NPC possui localização, personalidade, conhecimentos e comportamentos próprios.
+
+A localização do jogador é armazenada junto ao personagem ao salvar o jogo.
+
+## Regiões
+
+```
+VILA
+```
+
+## Locais da Vila
+
+```
+CENTRO
+LAVOURA
+FERREIRO
 ```
 
 # INVENTÁRIO
@@ -84,7 +109,7 @@ Atualização que adicionou diálogos com NPCs de forma offline e online utiliza
 
 Atualização focada no refinamento das funcionalidades existentes. Adiciona ataques críticos, chances de erro, múltiplas ações por rodada, novos monstros, diálogos dinâmicos, condições físicas e um sistema de narrativa.
 
-### INVENTORY UPDATE (v1.3.0) - ATUAL
+### INVENTORY UPDATE (v1.3.0)
 
 Atualização focada na implementação de um sistema de inventário persistente.
 
@@ -98,6 +123,23 @@ Atualização focada na implementação de um sistema de inventário persistente
 - Nova introdução da aventura.
 - Opção para ativar ou desativar narrativas.
 - Inicialização automática do catálogo de itens.
+
+### EXPLORATION UPDATE (v1.4.0) - ATUAL
+
+Atualização focada na exploração do mundo e na expansão do sistema de NPCs.
+
+- Exploração e movimentação dentro da vila.
+- Descrições individuais dos locais.
+- NPCs vinculados a regiões e locais.
+- Seleção dinâmica de NPCs próximos.
+- Persistência da localização do jogador.
+- Generalização dos sistemas de diálogo online e offline.
+- Informações e contextos individuais para cada NPC.
+- Tolerância individual a insultos.
+- Novo NPC: Ana, Vendedora Falastrona.
+- Melhorias na interface de seleção de personagens.
+
+**AVISO: Saves de versões anteriores à v1.4.0 são incompatíveis com a nova estrutura do banco de dados. Será necessário excluir o arquivo `database/rpg.db`, perdendo os personagens e inventários anteriores.**
 
 ## BALANCEAMENTO
 
@@ -145,6 +187,8 @@ No Windows, também é possível executar o arquivo `Iniciar.bat`.
 
 - Offline: Sistema de diálogo baseado em palavras-chave, assuntos dinâmicos e respostas variadas.
 - Online: Sistema de diálogo utilizando a API do Google Gemini com memória durante a conversa e interpretação de informações do jogador e do mundo.
+
+Cada NPC possui seus próprios diálogos, personalidade e contexto.
 
 Para utilizar o modo online basta cadastrar uma API Key no menu de configurações e alterar o modo de diálogo para online.
 

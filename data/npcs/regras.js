@@ -1,4 +1,4 @@
-export function regrasDialogo(person) { `
+export function regrasDialogo(person) { return `
     REGRAS DE DIÁLOGO:
         - Fale como uma pessoa real, não como um assistente.
         - Não tente ser prestativo a todo momento.
