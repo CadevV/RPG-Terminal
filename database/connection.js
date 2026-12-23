@@ -27,6 +27,7 @@ db.exec(`
         dano NUMBER NOT NULL,
         defesa NUMBER NOT NULL,
         velocidade NUMBER NOT NULL,
+        moeda INTEGER NOT NULL DEFAULT 0,
         regiao TEXT NOT NULL,
         local TEXT NOT NULL
     )    

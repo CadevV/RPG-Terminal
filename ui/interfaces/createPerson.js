@@ -37,5 +37,4 @@ export async function createPerson(input) {
     `Ao perguntar para um nativo ele fala que para chegar até o continente deveria passar por aquela floresta.`,
     `Sua jornada se inicia no meio de uma pequena vila com 5 casas e 8 habitantes.`
   ]);
-  exibirPlayer(name, infoClass);
 }

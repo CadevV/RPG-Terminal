@@ -19,6 +19,7 @@ export const personActive = {
     vidaMax: 0,
     velocidade: 0,
   },
+  moeda: 0,
 
   //Variables in-game
   defendendo: false,
@@ -45,7 +46,7 @@ export function atualizarAtributos() {
 
   personActive.velocidade =
     personActive.atributosBase.velocidade + equipamentos.bonusVelocidade;
-    
+
   personActive.defesa =
     personActive.atributosBase.defesa + equipamentos.bonusDefesa;
 
@@ -70,13 +71,13 @@ export function carregarPersonagem(person) {
   personActive.atributosBase.vidaMax = person.vidaMax;
   personActive.atributosBase.defesa = person.defesa;
 
-  carregarLocation(person.regiao, person.local)
+  carregarLocation(person.regiao, person.local);
 
-  atualizarAtributos();  
+  atualizarAtributos();
 }
 
 export function saveDatabase() {
-  const localizacao = saveLocation()
+  const localizacao = saveLocation();
 
   const update = db.prepare(`
         UPDATE tbPerson 
@@ -89,7 +90,8 @@ export function saveDatabase() {
             defesa = ?,
             velocidade = ?,
             regiao = ?,
-            local = ?
+            local = ?,
+            moeda = ?
         WHERE id = ?
     `);
 
@@ -103,12 +105,13 @@ export function saveDatabase() {
     personActive.atributosBase.velocidade,
     localizacao.host,
     localizacao.subHost,
+    personActive.moeda,
     personActive.id,
   );
 
   if (infoUp.changes <= 0) {
     const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade, regiao, local) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
+        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade, regiao, local, moeda) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
     `);
     const result = query.get(
       personActive.nome,
@@ -119,7 +122,8 @@ export function saveDatabase() {
       personActive.atributosBase.defesa,
       personActive.atributosBase.velocidade,
       localizacao.host,
-      localizacao.subHost
+      localizacao.subHost,
+      personActive.moeda,
     );
 
     personActive.id = result.id;

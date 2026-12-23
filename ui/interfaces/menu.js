@@ -1,5 +1,7 @@
 import { selectMonster } from "../../game/combate.js";
 import { personActive, saveDatabase } from "../../game/player.js";
+import { limparTela } from "../limparTela.js";
+import { exibirPlayer } from "../player.js";
 import { combate } from "./combate.js";
 import { configs } from "./configs.js";
 import { escolhaNpc } from "./dialogo.js";
@@ -32,6 +34,8 @@ export async function menu(input) {
 
   console.log(`${"=".repeat(10)}RPG${"=".repeat(10)}`);
   while (true) {
+    limparTela()
+    exibirPlayer()
     console.log("OPCOES");
 
     pages.map((el) => console.log(`[${el.id}] - ${el.nome}`));

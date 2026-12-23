@@ -9,6 +9,7 @@ export function exibirPlayer() {
 
   console.log(`Nome: ${personActive.nome}`);
   console.log(`Classe: ${personActive.classe}`);
+  console.log(`Moedas: ${personActive.moeda}`)
   console.log(
     `Vida: ${personActive.vida}/${personActive.vidaMax} ${barra(personActive.vida, personActive.vidaMax)}`,
   );
