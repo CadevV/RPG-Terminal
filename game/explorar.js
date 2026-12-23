@@ -1,6 +1,6 @@
 import { vila } from "../data/explorar/locais.js"
 
-export const localActive = { host: "vila", subHost: "centro" }
+export const localActive = { host: "vila", subHost: "centro", descricao: "Cinco casas humildes cercam um pequeno caminho de terra." }
 
 export const locais = [{ nome: "vila", cont: vila }]
 
@@ -12,5 +12,6 @@ export function trocarLocalSub(subHost) {
     if (!procurarSubLocal) return false
 
     localActive.subHost = subHost
+    localActive.descricao = procurarSubLocal.descricao
     return true
 }

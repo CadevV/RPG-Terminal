@@ -12,6 +12,7 @@ export async function explorar(input) {
     console.log(
       `Sub Local: ${chalk.greenBright(localActive.subHost == "" ? "Nenhum" : localActive.subHost)}`,
     );
+    console.log(chalk.gray(localActive.descricao))
 
     console.log();
 
