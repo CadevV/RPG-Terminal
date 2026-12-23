@@ -8,7 +8,6 @@ db.exec(`
     PRAGMA foreign_keys = ON;    
 `)
 
-
 // ATENÇÃO: descomentar apenas para resetar completamente o banco.
 // Todos os personagens, itens e inventários serão apagados.
 
@@ -17,7 +16,6 @@ db.exec(`
 //     DROP TABLE IF EXISTS tbItem;
 //     DROP TABLE IF EXISTS tbPerson;
 // `)
-
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS tbPerson(
@@ -28,7 +26,9 @@ db.exec(`
         vidaMax NUMBER NOT NULL,
         dano NUMBER NOT NULL,
         defesa NUMBER NOT NULL,
-        velocidade NUMBER NOT NULL
+        velocidade NUMBER NOT NULL,
+        regiao TEXT NOT NULL,
+        local TEXT NOT NULL
     )    
 `)
 

@@ -15,3 +15,18 @@ export function trocarLocalSub(subHost) {
     localActive.descricao = procurarSubLocal.descricao
     return true
 }
+
+export function saveLocation(){
+    return localActive
+}
+
+export function carregarLocation(host, subHost){
+    localActive.host = host
+    localActive.subHost = subHost
+
+    const local = locais.find(el => el.nome === localActive.host)
+
+    const procurarDescricao = local?.cont.find(el => el.sub === subHost)
+
+    localActive.descricao = procurarDescricao.descricao
+}

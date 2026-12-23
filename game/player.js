@@ -1,4 +1,5 @@
 import { db } from "../database/connection.js";
+import { carregarLocation, saveLocation } from "./explorar.js";
 import { calcularBonusEquipamentos, darItem } from "./inventario.js";
 
 export const personActive = {
@@ -68,10 +69,15 @@ export function carregarPersonagem(person) {
   personActive.atributosBase.velocidade = person.velocidade;
   personActive.atributosBase.vidaMax = person.vidaMax;
   personActive.atributosBase.defesa = person.defesa;
-  atualizarAtributos();
+
+  carregarLocation(person.regiao, person.local)
+
+  atualizarAtributos();  
 }
 
 export function saveDatabase() {
+  const localizacao = saveLocation()
+
   const update = db.prepare(`
         UPDATE tbPerson 
         SET 
@@ -81,7 +87,9 @@ export function saveDatabase() {
             vidaMax = ?,
             dano = ?,
             defesa = ?,
-            velocidade = ?
+            velocidade = ?,
+            regiao = ?,
+            local = ?
         WHERE id = ?
     `);
 
@@ -93,12 +101,14 @@ export function saveDatabase() {
     personActive.atributosBase.dano,
     personActive.atributosBase.defesa,
     personActive.atributosBase.velocidade,
+    localizacao.host,
+    localizacao.subHost,
     personActive.id,
   );
 
   if (infoUp.changes <= 0) {
     const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id
+        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade, regiao, local) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
     `);
     const result = query.get(
       personActive.nome,
@@ -108,6 +118,8 @@ export function saveDatabase() {
       personActive.atributosBase.dano,
       personActive.atributosBase.defesa,
       personActive.atributosBase.velocidade,
+      localizacao.host,
+      localizacao.subHost
     );
 
     personActive.id = result.id;
