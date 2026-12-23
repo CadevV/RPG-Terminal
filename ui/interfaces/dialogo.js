@@ -4,14 +4,13 @@ import { clodoaldo } from "../../data/npcs/clodoaldo.js";
 import { falar } from "../../game/dialogo/dialogoGeral.js";
 import { conversar } from "../../game/dialogo/offline.js";
 import { criarChat, dialogoOnline } from "../../game/dialogo/online.js";
-import { locais, localActive } from "../../game/explorar.js";
+import { localActive } from "../../game/explorar.js";
 import { personActive } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 
 const npcs = [
   {
-    id: 1,
     nome: "Clodoaldo",
     descricao:
       "Você encontra um camponês vestindo armadura e carregando uma espada velha.",
@@ -28,11 +27,13 @@ export async function escolhaNpc(input, monstro) {
     return;
   }
   console.log("NPCS proximos");
-  const npcsPerto = npcs.filter(el => el.local === localActive.subHost && el.regiao === localActive.host)
+  let npcsPerto = npcs.filter(el => el.local === localActive.subHost && el.regiao === localActive.host)
+  npcsPerto = npcsPerto.map((el, index) => ({...el, id: index + 1}))
 
   for (const npc of npcsPerto) {
     console.log(`[${npc.id}] - ${npc.nome}`);
   }
+  console.log("[0] - SAIR")
 
   let npc = {};
 
@@ -45,6 +46,10 @@ export async function escolhaNpc(input, monstro) {
       return
     }
     const select = await input.question("Selecione um NPC para conversar: ");
+
+    if(select === "0"){
+      return
+    }
 
     npc = npcsPerto.find((el) => el.id === Number(select));
 
