@@ -1,6 +1,6 @@
 import { enterContinue } from "../../components/enterContinue.js";
 import { readConfig } from "../../components/readJson.js";
-import { clodoaldo } from "../../data/npcs/clodoaldo.js";
+import { npcs } from "../../data/npcs/geral.js";
 import { falar } from "../../game/dialogo/dialogoGeral.js";
 import { conversar } from "../../game/dialogo/offline.js";
 import { criarChat, dialogoOnline } from "../../game/dialogo/online.js";
@@ -8,18 +8,6 @@ import { localActive } from "../../game/explorar.js";
 import { personActive } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
-
-const npcs = [
-  {
-    nome: "Clodoaldo",
-    descricao:
-      "Você encontra um camponês vestindo armadura e carregando uma espada velha.",
-    infos: clodoaldo,
-    lore: "./lore/npcs/clodoaldo.md",
-    regiao: "vila",
-    local: "lavoura",
-  },
-];
 
 export async function escolhaNpc(input, monstro) {
   if (personActive.vida <= 0) {
@@ -84,7 +72,7 @@ export async function dialogo(input, npc, monstro) {
 
     const [resposta, tipo] =
       modoEscolhido.dialogo === "offline"
-        ? conversar(pergunta, npc.infos, monstro /* Informações dinamicas NPC`s */)
+        ? conversar(pergunta, npc, monstro /* Informações dinamicas NPC`s */)
         : await dialogoOnline(pergunta, chat);
 
     await falar(resposta);

@@ -34,26 +34,14 @@ function sortearReposta(resposta){
 }
 
 export function conversar(pergunta, npc, infos) {
-  adicionarAssuntoDinamico(
-    "ajudaInfo",
-    ["monstro", "ajudar", infos.nome, "caçar", "desafio", infos.local],
-    ` 
-    Tem um ${infos.nome} ${
-      //Buscar uma solução melhor depois
-      infos.vidaMax <= 10
-        ? "Acho que é um otimo alvo para iniciantes"
-        : infos.vidaMax <= 30
-          ? `Não Recomendo ir para a ${infos.local} a não ser que queira um desafio`
-          : `Não vá a ${infos.local} não quero ter que recolher seus restos mortais`
-    }`,
-    npc,
-  );
+  npc.seed(infos) // adiciona os assuntos dinamicos
+  
   pergunta = normalizarTexto(pergunta);
 
   let maiorPontuacao = 0;
   let melhorResposta = null;
 
-  for (const key of npc) {
+  for (const key of npc.infos) {
     const encontrou = key.palavras.filter((palavra) =>
       new RegExp(`\\b${normalizarTexto(palavra)}\\b`).test(pergunta)
     );
@@ -70,6 +58,6 @@ export function conversar(pergunta, npc, infos) {
     return [sortearReposta(melhorResposta.resposta), melhorResposta.tipo];
   }
 
-  const naoEntendi = npc.find((el) => el.tipo === "invalido");
+  const naoEntendi = npc.infos.find((el) => el.tipo === "invalido");
   return [sortearReposta(naoEntendi.resposta), naoEntendi.tipo];
 }
