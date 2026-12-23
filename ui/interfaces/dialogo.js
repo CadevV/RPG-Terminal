@@ -8,11 +8,7 @@ import { localActive } from "../../game/explorar.js";
 import { personActive } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
-
-let actions = [
-  {nome: "conversar", func: dialogo},
-  {nome: "negociar", func: () => false}
-]
+import { comercio } from "./comercio.js";
 
 export async function escolhaNpc(input, monstro) {
   if (personActive.vida <= 0) {
@@ -56,7 +52,12 @@ export async function escolhaNpc(input, monstro) {
     );
   }
 
-  actions = actions.map((el, index) => ({...el, id: index + 1}))
+  let actions = [
+    {nome: "conversar", func: dialogo, disponivel: true},
+    {nome: "negociar", func: comercio, disponivel: !!npc.comerciante}
+  ]
+
+  actions = actions.filter(el => el.disponivel).map((el, index) => ({...el, id: index + 1}))
 
   limparTela()
   console.log("Opções de interação")

@@ -3,6 +3,7 @@ import { contextoAna } from "./anaVendedoraVila/ana.seed.online.js";
 import { clodoaldo } from "./clodoaldoVila/clodoaldo.js";
 import { seedClodoaldo } from "./clodoaldoVila/clodoaldo.seed.js";
 import { contextoClodoaldo } from "./clodoaldoVila/clodoaldo.seed.online.js";
+import { anaComerciante } from "./comerciantes.js";
 
 export const npcs = [
   {
@@ -17,6 +18,7 @@ export const npcs = [
     lore: "./lore/npcs/vila/clodoaldo.md",
     regiao: "vila",
     local: "lavoura",
+    comerciante: null,
     emocional: {insultado: 3}
   },
   {
@@ -31,6 +33,7 @@ export const npcs = [
     lore: "./lore/npcs/vila/ana.md",
     regiao: "vila",
     local: "centro",
+    comerciante: anaComerciante,
     emocional: {insultado: 1}
   },
 ];

@@ -7,7 +7,7 @@ import {
   verificarVitoria,
 } from "../../game/combate.js";
 import { drop } from "../../game/dropMonster.js";
-import { acresentarMoeda } from "../../game/economia.js";
+import { acresentarMoeda } from "../../game/economia/economia.js";
 import { personActive, saveDatabase } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
@@ -38,7 +38,7 @@ export async function combate(input, monstro) {
   exibirMonstro(monstro);
   exibirPlayer();
 
-  await enterContinue(input)
+  await enterContinue(input);
 
   const ordem =
     personActive.velocidade > monstro.velocidade
@@ -71,7 +71,7 @@ export async function combate(input, monstro) {
     }
   }
 
-  let turnos = 0
+  let turnos = 0;
 
   while (monstro.vida > 0 && personActive.vida > 0) {
     for (const atacante of ordem) {
@@ -81,14 +81,26 @@ export async function combate(input, monstro) {
         break;
       }
 
-      const turnosPlayer = turnos < 3 ? Math.max(
-        1,
-        Math.min(3 ,Math.floor(personActive.velocidade / monstro.velocidade),)
-      ) : 1;
-      const turnosMonstro = turnos < 3 ? Math.max(
-        1,
-        Math.min(3 ,Math.floor(monstro.velocidade / personActive.velocidade),)
-      ) : 1;
+      const turnosPlayer =
+        turnos < 3
+          ? Math.max(
+              1,
+              Math.min(
+                3,
+                Math.floor(personActive.velocidade / monstro.velocidade),
+              ),
+            )
+          : 1;
+      const turnosMonstro =
+        turnos < 3
+          ? Math.max(
+              1,
+              Math.min(
+                3,
+                Math.floor(monstro.velocidade / personActive.velocidade),
+              ),
+            )
+          : 1;
 
       if (atacante === personActive) {
         for (let i = 0; i < turnosPlayer; i++) {
@@ -112,29 +124,34 @@ export async function combate(input, monstro) {
         });
     }
 
-    turnos++
+    turnos++;
   }
 
   const result = verificarVitoria(personActive, monstro);
 
-  if(result === "player"){
-    const dropou = drop(monstro)
-    const moedas = acresentarMoeda(monstro.dropMoeda.min, monstro.dropMoeda.max)
+  if (result === "player") {
+    const dropou = drop(monstro);
+    const moedas = acresentarMoeda(
+      monstro.dropMoeda.min,
+      monstro.dropMoeda.max,
+    );
 
-    console.log(`${monstro.nome} ${!dropou ? "Não dropou nada" : "Dropou um item"}`)
+    console.log(
+      `${monstro.nome} ${!dropou ? "Não dropou nada" : "Dropou um item"}`,
+    );
 
-    if(dropou){
-      console.log("Dropou: ")
-      for(const drop of dropou){
-        console.log(drop)
+    if (dropou) {
+      console.log("Dropou: ");
+      for (const drop of dropou) {
+        console.log(drop);
       }
     }
-    console.log(`Dropou ${moedas} Moedas`)
+    console.log(`Dropou ${moedas} Moedas`);
   }
 
   console.log(`o ${result} Ganhou`);
 
-  await enterContinue(input)
+  await enterContinue(input);
 
-  saveDatabase()
+  saveDatabase();
 }
