@@ -29,4 +29,18 @@ export const itens = [
     descricao: "uma espada de ferro comumente usado por saqueadores e guerreiros de origem humilde",
     bonusDano: +3,
   },
+  {
+    nome: "Poção de cura Comum de Baixa Qualidade",
+    tipo: "pocao",
+    raridade: "raro",
+    descricao: "Uma poção de cura caseira duvidosa de extrema baixa qualidade",
+    bonusVida: +7,
+  },
+  {
+    nome: "Espada de Clodoaldo (Magico)",
+    tipo: "armaMarcial",
+    raridade: "epico",
+    descricao: "uma espada de ferro levemente desgastada e carrega arrependimentos e frutrações do passado e com isso ganhou ironicamente propriedades magicas",
+    bonusDano: +10,
+  },
 ];

@@ -9,6 +9,11 @@ import { personActive } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 
+let actions = [
+  {nome: "conversar", func: dialogo},
+  {nome: "negociar", func: () => false}
+]
+
 export async function escolhaNpc(input, monstro) {
   if (personActive.vida <= 0) {
     console.log("Personagem Morto");
@@ -51,7 +56,32 @@ export async function escolhaNpc(input, monstro) {
     );
   }
 
-  await dialogo(input, npc, monstro);
+  actions = actions.map((el, index) => ({...el, id: index + 1}))
+
+  limparTela()
+  console.log("Opções de interação")
+  for(const opt of actions){
+    console.log(`[${opt.id}] - ${opt.nome}`)
+  }
+  console.log("[0] - Sair")
+
+  while (true){
+    const select = await input.question("Selecione uma interação: ")
+    
+    if(select === "0"){
+      return
+    }
+
+    const encontrou = actions.find((el) => el.id === Number(select))
+
+    if(!encontrou){
+      exibirErro("Invalido", "Entrada Invalida")
+      continue
+    }
+
+    await encontrou.func(input, npc, monstro)
+    break
+  }
 }
 
 export async function dialogo(input, npc, monstro) {
