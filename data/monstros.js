@@ -36,6 +36,7 @@ export const monstros = [
     drop: [
       { item: "Arco Simples Usado", chance: 0.25 },
       { item: "Espada de madeira", chance: 0.35 },
+      { item: "Espada de Ferro Impuro", chance: 0.10 },
     ],
   },
   {
@@ -46,6 +47,10 @@ export const monstros = [
     velocidade: 5,
     local: "Caverna",
     desc: "Um Humanoid Gigantesco com uma cor escura uma clava com espinhos musculos definidos e um rosto amedrontador",
+    drop: [
+      { item: "Armadura de couro leve batido", chance: 0.70 },
+      { item: "Espada de Ferro Impuro", chance: 0.50 },
+    ],
   },
   {
     nome: "Ciclope",
@@ -55,5 +60,8 @@ export const monstros = [
     velocidade: 3,
     local: "Montanha",
     desc: "Humanoid Desproporcionalmente Grande com apenas um olho ele encara sem armas porem com braços maiores que vacas inteiras",
+    drop: [
+      { item: "Espada de Ferro Impuro", chance: 1 },
+    ],
   },
 ];

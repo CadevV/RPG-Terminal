@@ -3,6 +3,7 @@ import { personActive, saveDatabase } from "../../game/player.js";
 import { combate } from "./combate.js";
 import { configs } from "./configs.js";
 import { escolhaNpc } from "./dialogo.js";
+import { explorar } from "./explorar.js";
 import { inventario } from "./inventario.js";
 
 let id = 1;
@@ -15,6 +16,7 @@ const pages = [
   },
   { nome: "Inventario", id, action: inventario, break: false, userParam: true },
   { nome: "Salvar", id, action: saveDatabase, break: false },
+  { nome: "Explorar", id, action: explorar, break: false },
   { nome: "Conversar", id, action: escolhaNpc, break: false },
   { nome: "Configurações", id, action: configs, break: false },
   { nome: "Sair", id, action: () => console.log("Saindo..."), break: true },

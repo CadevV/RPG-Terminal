@@ -22,4 +22,11 @@ export const itens = [
     bonusDefesa: +1,
     bonusVidaMax: +5,
   },
+  {
+    nome: "Espada de Ferro Impuro",
+    tipo: "armaMarcial",
+    raridade: "incomum",
+    descricao: "uma espada de ferro comumente usado por saqueadores e guerreiros de origem humilde",
+    bonusDano: +3,
+  },
 ];
