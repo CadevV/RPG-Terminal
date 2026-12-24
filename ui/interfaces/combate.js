@@ -151,9 +151,9 @@ export async function combate(input, monstro) {
     }
     console.log(`Dropou ${moedas} Moedas`);
     console.log(
-      `Ganhou ${xp.xpObtido} pontos de xp e${xp.upou.status ? "" : " Não"} upou de level`,
+      `Ganhou ${xp.xpObtido} pontos de xp e${xp.upou.status ? "" : " Não"} upou ${xp.upou.status ? xp.upou.quantia : "de"} level`,
     );
-    if (xp.upou) {
+    if (xp.upou.status) {
       await enterContinue(input);
       for (let i = 0; i < xp.upou.quantia; i++) {
         await uparLevel(input);
