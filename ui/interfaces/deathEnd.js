@@ -9,15 +9,9 @@ import { falar } from "../../game/dialogo/dialogoGeral.js";
 export async function TelaMorte(input) {
   const option = [
     { nome: "Sair", func: falar, params: "Saindo...", continua: false },
-    {
-      nome: "Iniciar novo jogo",
-      func: createPerson,
-      params: input,
-      continua: true,
-    },
   ].map((el, index) => ({ ...el, id: index++ }));
 
-  narrativa(input, [
+  await narrativa(input, [
     "Você... Morreu",
     "Toda historia tem inicio meio e fim",
     "A sua encontrou o fim aqui",
@@ -46,13 +40,11 @@ export async function TelaMorte(input) {
 
     limparTela();
     console.log(
-      `${"=".repeat(10)}${chalk.green(encontrar.nome)}${"=".repeat(10)}`,
+      `${"=".repeat(10)}${chalk.red(encontrar.nome)}${"=".repeat(10)}`,
     );
     await encontrar.func(encontrar.params);
     console.log()
-    if(encontrar.continua){
-        await menu(input)
-    } else {
+    if(!encontrar.continua){
         process.exit(0)
     }
   }

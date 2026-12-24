@@ -7,17 +7,15 @@ export function verificarProximoLevel() {
 }
 
 export function verificarUpou() {
-  let xpNescessario = verificarProximoLevel();
-  while (xpNescessario <= personActive.xp) {
-    xpNescessario = verificarProximoLevel();
-    personActive.xp -= xpNescessario;
+  let upou = false;
+
+  while (personActive.xp >= verificarProximoLevel()) {
+    personActive.xp -= verificarProximoLevel();
     personActive.level++;
-    if (xpNescessario >= personActive.xp) {
-      return true;
-    }
+    upou = true;
   }
 
-  return false;
+  return upou;
 }
 
 export function adicionarXp(min, max) {
