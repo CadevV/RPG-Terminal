@@ -152,6 +152,6 @@ export async function combate(input, monstro) {
   console.log(`o ${result} Ganhou`);
 
   await enterContinue(input);
-
+  limparTela()
   saveDatabase();
 }
