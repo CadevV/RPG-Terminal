@@ -16,6 +16,9 @@ Todo caminho é caminho, basta o player escolher.
 - Sistema de Drop de Itens
 - Exploração
 - Localização de NPCs
+- Sistema de Economia
+- Comércio com NPCs
+- Sistema de Consumíveis
 - Configurações
 
 ## Classes
@@ -67,7 +70,7 @@ FERREIRO
 
 # INVENTÁRIO
 
-O jogador pode adquirir, armazenar, equipar, desequipar e descartar itens durante sua aventura.
+O jogador pode adquirir, armazenar, equipar, desequipar, consumir e descartar itens durante sua aventura.
 
 Os equipamentos modificam os atributos do personagem e são armazenados no banco de dados.
 
@@ -76,7 +79,7 @@ Os equipamentos modificam os atributos do personagem e são armazenados no banco
 - Armas Marciais
 - Armas à Distância
 - Armaduras
-- Poções (categoria reservada para futuras atualizações)
+- Poções
 
 ## Raridades
 
@@ -87,7 +90,39 @@ Os equipamentos modificam os atributos do personagem e são armazenados no banco
 - Mítico
 - Lendário
 
-O jogador pode equipar apenas um item de cada tipo simultaneamente. Alguns monstros podem conceder itens após serem derrotados.
+O jogador pode equipar apenas um equipamento de cada tipo simultaneamente. Alguns monstros podem conceder itens após serem derrotados.
+
+## Consumíveis
+
+As poções podem ser consumidas diretamente pelo inventário para recuperar a vida do personagem.
+
+O consumo retira uma unidade do item e não permite ultrapassar a vida máxima do personagem.
+
+# ECONOMIA
+
+O jogador pode adquirir moedas ao derrotar monstros e vender itens para comerciantes.
+
+Cada monstro possui uma quantidade mínima e máxima de moedas que pode conceder após ser derrotado.
+
+As moedas são armazenadas junto ao personagem no banco de dados.
+
+## Comércio
+
+Alguns NPCs possuem a opção de negociação, permitindo a compra e venda de itens.
+
+Cada comerciante possui seu próprio catálogo, com preços individuais de compra e venda.
+
+O jogador pode vender apenas os itens que fazem parte do catálogo comercial do NPC.
+
+As negociações utilizam transações SQLite para garantir a consistência entre o saldo e o inventário do jogador.
+
+## Comerciantes
+
+```
+ANA
+```
+
+Atualmente os comerciantes não possuem limites de estoque ou demanda.
 
 # AVISOS
 
@@ -124,7 +159,7 @@ Atualização focada na implementação de um sistema de inventário persistente
 - Opção para ativar ou desativar narrativas.
 - Inicialização automática do catálogo de itens.
 
-### EXPLORATION UPDATE (v1.4.0) - ATUAL
+### EXPLORATION UPDATE (v1.4.0)
 
 Atualização focada na exploração do mundo e na expansão do sistema de NPCs.
 
@@ -139,7 +174,25 @@ Atualização focada na exploração do mundo e na expansão do sistema de NPCs.
 - Novo NPC: Ana, Vendedora Falastrona.
 - Melhorias na interface de seleção de personagens.
 
-**AVISO: Saves de versões anteriores à v1.4.0 são incompatíveis com a nova estrutura do banco de dados. Será necessário excluir o arquivo `database/rpg.db`, perdendo os personagens e inventários anteriores.**
+### ECONOMY UPDATE (v1.5.0) - ATUAL
+
+Atualização focada na implementação da economia e na expansão das possibilidades de interação com NPCs.
+
+- Sistema monetário persistente.
+- Drop de moedas após combates.
+- Sistema de compra e venda de itens.
+- Catálogos comerciais individuais.
+- Preços independentes para cada comerciante.
+- Menu dinâmico de interações com NPCs.
+- Ana disponibilizada como primeira comerciante.
+- Sistema de consumíveis e recuperação de vida.
+- Novos itens no catálogo.
+- Transações SQLite nas negociações e no consumo de poções.
+- Salvamento automático após combates e negociações.
+- Melhorias nas interfaces de combate, inventário e menu principal.
+- Introdução de conceitos de Programação Orientada a Objetos no sistema de comércio.
+
+**AVISO: Saves de versões anteriores à v1.5.0 são incompatíveis com a nova estrutura do banco de dados. Será necessário excluir o arquivo `database/rpg.db`, perdendo os personagens e inventários anteriores.**
 
 ## BALANCEAMENTO
 
@@ -158,6 +211,12 @@ Novas mecânicas que tornam o combate mais imprevisível e estratégico.
 ### v1.3.0
 
 Introdução de equipamentos que modificam os atributos dos personagens e possibilitam diferentes estilos de combate.
+
+### v1.5.0
+
+Introdução da economia e de consumíveis, permitindo que o jogador utilize os recursos adquiridos durante os combates para comprar itens e recuperar vida.
+
+Os preços, recompensas monetárias e atributos dos itens ainda estão sujeitos a alterações.
 
 O balanceamento continua em desenvolvimento.
 
