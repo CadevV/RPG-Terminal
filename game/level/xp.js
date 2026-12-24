@@ -8,14 +8,16 @@ export function verificarProximoLevel() {
 
 export function verificarUpou() {
   let upou = false;
+  let leveis = 0
 
   while (personActive.xp >= verificarProximoLevel()) {
     personActive.xp -= verificarProximoLevel();
     personActive.level++;
+    leveis += 1
     upou = true;
   }
 
-  return upou;
+  return {status: upou, quantia: leveis};
 }
 
 export function adicionarXp(min, max) {

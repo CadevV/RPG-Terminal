@@ -14,6 +14,7 @@ import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { exibirMonstro } from "../monstro.js";
 import { exibirPlayer } from "../player.js";
+import { uparLevel } from "./uparLevel.js";
 
 export async function combate(input, monstro) {
   limparTela();
@@ -136,7 +137,7 @@ export async function combate(input, monstro) {
       monstro.dropMoeda.min,
       monstro.dropMoeda.max,
     );
-    const xp = adicionarXp(monstro.dropXp.min, monstro.dropXp.max)
+    const xp = adicionarXp(monstro.dropXp.min, monstro.dropXp.max);
 
     console.log(
       `${monstro.nome} ${!dropou ? "Não dropou nada" : "Dropou um item"}`,
@@ -149,12 +150,20 @@ export async function combate(input, monstro) {
       }
     }
     console.log(`Dropou ${moedas} Moedas`);
-    console.log(`Ganhou ${xp.xpObtido} pontos de xp e ${xp.upou ? "" : "Não"} upou de level`)
+    console.log(
+      `Ganhou ${xp.xpObtido} pontos de xp e${xp.upou.status ? "" : " Não"} upou de level`,
+    );
+    if (xp.upou) {
+      await enterContinue(input);
+      for (let i = 0; i < xp.upou.quantia; i++) {
+        await uparLevel(input);
+      }
+    }
   }
 
   console.log(`o ${result} Ganhou`);
 
   await enterContinue(input);
-  limparTela()
+  limparTela();
   saveDatabase();
 }

@@ -2,8 +2,6 @@ import chalk from "chalk";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { narrativa } from "../narrativaWindow.js";
-import { createPerson } from "./createPerson.js";
-import { menu } from "./menu.js";
 import { falar } from "../../game/dialogo/dialogoGeral.js";
 
 export async function TelaMorte(input) {
