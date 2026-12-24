@@ -29,7 +29,9 @@ db.exec(`
         velocidade NUMBER NOT NULL,
         moeda INTEGER NOT NULL DEFAULT 0,
         regiao TEXT NOT NULL,
-        local TEXT NOT NULL
+        local TEXT NOT NULL,
+        level INTEGER NOT NULL DEFAULT 1,
+        xp INTEGER NOT NULL DEFAULT 0
     )    
 `)
 

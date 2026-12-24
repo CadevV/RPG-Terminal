@@ -8,6 +8,8 @@ export const personActive = {
   // Core
   nome: "",
   classe: "",
+  level: 1,
+  xp: 0,
   vida: 0,
   vidaMax: 0,
   dano: 0,
@@ -91,7 +93,9 @@ export function saveDatabase() {
             velocidade = ?,
             regiao = ?,
             local = ?,
-            moeda = ?
+            moeda = ?,
+            level = ?,
+            xp = ?
         WHERE id = ?
     `);
 
@@ -106,12 +110,14 @@ export function saveDatabase() {
     localizacao.host,
     localizacao.subHost,
     personActive.moeda,
+    personActive.level,
+    personActive.xp,
     personActive.id,
   );
 
   if (infoUp.changes <= 0) {
     const query = db.prepare(`
-        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade, regiao, local, moeda) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
+        INSERT INTO tbPerson (nome, classe, vida, vidaMax, dano, defesa, velocidade, regiao, local, moeda, level, xp) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
     `);
     const result = query.get(
       personActive.nome,
@@ -124,6 +130,8 @@ export function saveDatabase() {
       localizacao.host,
       localizacao.subHost,
       personActive.moeda,
+      personActive.level,
+      personActive.xp
     );
 
     personActive.id = result.id;

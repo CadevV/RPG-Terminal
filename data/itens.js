@@ -1,5 +1,6 @@
 export const itens = [
   {
+    //id: 1
     nome: "Espada de madeira",
     tipo: "armaMarcial",
     raridade: "comum",
@@ -7,6 +8,7 @@ export const itens = [
     bonusDano: +1,
   },
   {
+    //id: 2
     nome: "Arco Simples Usado",
     tipo: "armaDistancia",
     raridade: "comum",
@@ -15,6 +17,7 @@ export const itens = [
     bonusVelocidade: +1,
   },
   {
+    //id: 3
     nome: "Armadura de couro leve batido",
     tipo: "armadura",
     raridade: "comum",
@@ -23,6 +26,7 @@ export const itens = [
     bonusVidaMax: +5,
   },
   {
+    //id: 4
     nome: "Espada de Ferro Impuro",
     tipo: "armaMarcial",
     raridade: "incomum",
@@ -30,6 +34,7 @@ export const itens = [
     bonusDano: +3,
   },
   {
+    //id: 5
     nome: "Poção de cura Comum de Baixa Qualidade",
     tipo: "pocao",
     raridade: "raro",
@@ -37,10 +42,19 @@ export const itens = [
     bonusVida: +7,
   },
   {
+    //id: 6
     nome: "Espada de Clodoaldo (Magico)",
     tipo: "armaMarcial",
-    raridade: "epico",
+    raridade: "raro",
     descricao: "uma espada de ferro levemente desgastada e carrega arrependimentos e frutrações do passado e com isso ganhou ironicamente propriedades magicas",
     bonusDano: +10,
+  },
+  {
+    //id: 7
+    nome: "Botas de Trambiqueiro Usadas",
+    tipo: "armadura",
+    raridade: "incomum",
+    descricao: "Bota classica de trambiqueiros que custuma ajudar na agilidade",
+    bonusVelocidade: +3,
   },
 ];

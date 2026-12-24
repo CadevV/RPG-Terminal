@@ -8,6 +8,7 @@ import {
 } from "../../game/combate.js";
 import { drop } from "../../game/dropMonster.js";
 import { acresentarMoeda } from "../../game/economia/economia.js";
+import { adicionarXp } from "../../game/level/xp.js";
 import { personActive, saveDatabase } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
@@ -135,6 +136,7 @@ export async function combate(input, monstro) {
       monstro.dropMoeda.min,
       monstro.dropMoeda.max,
     );
+    const xp = adicionarXp(monstro.dropXp.min, monstro.dropXp.max)
 
     console.log(
       `${monstro.nome} ${!dropou ? "Não dropou nada" : "Dropou um item"}`,
@@ -147,6 +149,7 @@ export async function combate(input, monstro) {
       }
     }
     console.log(`Dropou ${moedas} Moedas`);
+    console.log(`Ganhou ${xp.xpObtido} pontos de xp e ${xp.upou ? "" : "Não"} upou de level`)
   }
 
   console.log(`o ${result} Ganhou`);

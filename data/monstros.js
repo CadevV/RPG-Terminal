@@ -8,6 +8,7 @@ export const monstros = [
     local: "Floresta",
     desc: "Um Javali Gordo com pelagem preta",
     dropMoeda: {min: 0, max:5},
+    dropXp: {min: 1, max:5},
     drop: [
       { item: "Armadura de couro leve batido", chance: 0.30 },
       { item: "Espada de madeira", chance: 0.20 },
@@ -22,6 +23,7 @@ export const monstros = [
     local: "Floresta",
     desc: "Um Lobo Feroz com caninos avantajados",
     dropMoeda: {min: 0, max:5},
+    dropXp: {min: 1, max:5},
     drop: [
       { item: "Espada de madeira", chance: 0.30 },
       { item: "Arco Simples Usado", chance: 0.25 },
@@ -36,6 +38,7 @@ export const monstros = [
     local: "Caverna",
     desc: "Um Humanoid verde e asquerozo com uma simples adaga na mão e um olhar de malicia",
     dropMoeda: {min: 2, max:5},
+    dropXp: {min: 1, max:6},
     drop: [
       { item: "Arco Simples Usado", chance: 0.25 },
       { item: "Espada de madeira", chance: 0.35 },
@@ -51,6 +54,7 @@ export const monstros = [
     local: "Caverna",
     desc: "Um Humanoid Gigantesco com uma cor escura uma clava com espinhos musculos definidos e um rosto amedrontador",
     dropMoeda: {min: 5, max:7},
+    dropXp: {min: 10, max:20},
     drop: [
       { item: "Armadura de couro leve batido", chance: 0.70 },
       { item: "Espada de Ferro Impuro", chance: 0.50 },
@@ -65,6 +69,7 @@ export const monstros = [
     local: "Montanha",
     desc: "Humanoid Desproporcionalmente Grande com apenas um olho ele encara sem armas porem com braços maiores que vacas inteiras",
     dropMoeda: {min: 10, max:10},
+    dropXp: {min: 20, max:40},
     drop: [
       { item: "Espada de Ferro Impuro", chance: 1 },
     ],
