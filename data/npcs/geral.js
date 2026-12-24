@@ -1,9 +1,11 @@
 import { ana } from "./anaVendedoraVila/ana.js";
 import { contextoAna } from "./anaVendedoraVila/ana.seed.online.js";
+import { antonio } from "./antonioFerreiroVila/antonio.js";
+import { contextoAntonio } from "./antonioFerreiroVila/antonio.seed.online.js";
 import { clodoaldo } from "./clodoaldoVila/clodoaldo.js";
 import { seedClodoaldo } from "./clodoaldoVila/clodoaldo.seed.js";
 import { contextoClodoaldo } from "./clodoaldoVila/clodoaldo.seed.online.js";
-import { anaComerciante } from "./comerciantes.js";
+import { anaComerciante, antonioFerreiro } from "./comerciantes.js";
 
 export const npcs = [
   {
@@ -35,5 +37,20 @@ export const npcs = [
     local: "centro",
     comerciante: anaComerciante,
     emocional: {insultado: 1}
+  },
+  {
+    idGlobal: 3,
+    nome: "antonio",
+  //seed: ,
+    contextoOnline: contextoAntonio,
+    erroOnline: "A fala é que nem temperar um metal não pode ser apressado ent por favor repita",
+    descricao:
+      "Você vê um homum maduro batendo o martelo em sua forja com um semblante concentrado",
+    infos: antonio,
+    lore: "./lore/npcs/vila/antonio.md",
+    regiao: "vila",
+    local: "ferreiro",
+    comerciante: antonioFerreiro,
+    emocional: {insultado: 9}
   },
 ];

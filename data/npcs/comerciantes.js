@@ -12,3 +12,26 @@ export const anaComerciante = new Comerciante("ana", [
     valorCompra: 2,
   },
 ]);
+
+export const antonioFerreiro = new Comerciante ("antonio", [
+  {
+    item: 1, /* Espada de madeira */
+    valorVenda: 5,
+    valorCompra: 3
+  },
+  {
+    item: 2, /* Arco Simples Usado */
+    valorVenda: 7,
+    valorCompra: 4
+  },
+  {
+    item: 3, /* Armadura de couro batido */
+    valorVenda: 15,
+    valorCompra: 10
+  },
+  {
+    item: 4, /* Espada de ferro impuro */
+    valorVenda: 50,
+    valorCompra: 35
+  },
+])

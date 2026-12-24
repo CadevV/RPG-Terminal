@@ -114,6 +114,7 @@ export async function dialogo(input, npc, monstro) {
     }
 
     if (tipo === "despedida" || insultado > npc.emocional.insultado) {
+      await enterContinue(input)
       break;
     }
   } while (true);
