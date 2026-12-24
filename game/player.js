@@ -131,7 +131,7 @@ export function saveDatabase() {
       localizacao.subHost,
       personActive.moeda,
       personActive.level,
-      personActive.xp
+      personActive.xp,
     );
 
     personActive.id = result.id;
@@ -148,11 +148,11 @@ export function deletePerson(id) {
     return false;
   }
 
-  db.prepare(`
-    DELETE FROM tbPerson WHERE id = ?  
+  const query = db.prepare(`
+    DELETE FROM tbPerson WHERE id = ?
   `);
 
-  db.run(personagem.id);
+  query.run(personagem.id);
 
   return true;
 }

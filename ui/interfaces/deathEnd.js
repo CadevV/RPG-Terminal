@@ -3,10 +3,12 @@ import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { narrativa } from "../narrativaWindow.js";
 import { falar } from "../../game/dialogo/dialogoGeral.js";
+import { deletePerson, personActive } from "../../game/player.js";
 
 export async function TelaMorte(input) {
   const option = [
     { nome: "Sair", func: falar, params: "Saindo...", continua: false },
+    { nome: "Excluir", func: deletePerson, params: personActive.id, continua: false },
   ].map((el, index) => ({ ...el, id: index++ }));
 
   await narrativa(input, [

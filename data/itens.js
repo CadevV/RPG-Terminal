@@ -57,4 +57,13 @@ export const itens = [
     descricao: "Bota classica de trambiqueiros que custuma ajudar na agilidade",
     bonusVelocidade: +3,
   },
+  {
+    //id: 8
+    nome: "Clava de ogro mundano",
+    tipo: "armaMarcial",
+    raridade: "incomum",
+    descricao: "Uma Clava que ogros normalmente carregam clavas muito pesadas",
+    bonusVelocidade: -3,
+    bonusDano: +5,
+  },
 ];

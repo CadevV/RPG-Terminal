@@ -57,7 +57,7 @@ export const monstros = [
     dropXp: {min: 10, max:20},
     drop: [
       { item: "Armadura de couro leve batido", chance: 0.70 },
-      { item: "Espada de Ferro Impuro", chance: 0.50 },
+      { item: "Clava de ogro mundano", chance: 1 },
     ],
   },
   {
