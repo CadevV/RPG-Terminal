@@ -31,7 +31,7 @@ export async function inventario(input, personagem) {
 
     for (const item of inv) {
       console.log(
-        `[${item.idLocal}] - Nome: ${item.nome} | Raridade: ${corRaridade(item.raridade)} | quantidade: ${item.quantidade} [${item.equipado == 1 ? "Equipado" : "Desequipado"}] `,
+        `[${item.idLocal}] - Nome: ${item.nome} | Raridade: ${corRaridade(item.raridade)} | quantidade: ${item.quantidade} ${item.tipo !== "pocao" ? `[${item.equipado == 1 ? "Equipado" : "Desequipado"}]` : ""} `,
       );
     }
     console.log("[0] - SAIR");
