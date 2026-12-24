@@ -1,3 +1,4 @@
+import { db } from "../../database/connection.js";
 import { catalogo, darItem, excluirItem } from "../inventario.js";
 import { personActive, saveDatabase } from "../player.js";
 import { acresentarMoeda, removerMoeda } from "./economia.js";
@@ -17,33 +18,61 @@ export class Comerciante {
 
     if (!valor) return false;
 
-    const compra = removerMoeda(valor.valorVenda);
+    const saldoAnterior = personActive.moeda;
 
-    if (!compra) return false;
+    db.exec("BEGIN");
 
-    const entregar = darItem(personActive.id, idItem, 1);
+    try {
+      if (!removerMoeda(valor.valorVenda)) {
+        throw new Error("Saldo insuficiente");
+      }
 
-    if (!entregar) {
-      acresentarMoeda(valor.valorVenda, valor.valorVenda);
+      if (!darItem(personActive.id, idItem, 1)) {
+        throw new Error("Erro na entrega do item");
+      }
+
+      saveDatabase();
+
+      db.exec("COMMIT");
+
+      return true;
+    } catch (erro) {
+      db.exec("ROLLBACK");
+
+      personActive.moeda = saldoAnterior;
+
       return false;
     }
-
-    saveDatabase()
-
-    return true;
   }
 
   comprar(idItem) {
     const valor = this.catalogo.find((el) => el.item === idItem);
 
     if (!valor) return false;
-    if (!excluirItem(personActive.id, idItem, 1)) return false;
 
-    acresentarMoeda(valor.valorCompra, valor.valorCompra);
+    const saldoAnterior = personActive.moeda;
 
-    saveDatabase()
+    db.exec("BEGIN");
 
-    return true;
+    try {
+      if (!excluirItem(personActive.id, idItem, 1)) {
+        throw new Error("Erro na retirada do item");
+      }
+
+      acresentarMoeda(valor.valorCompra, valor.valorCompra);
+
+      saveDatabase();
+
+      db.exec("COMMIT");
+
+      return true;
+    } catch (erro) {
+      db.exec("ROLLBACK");
+
+      personActive.moeda = saldoAnterior;
+
+      return false;
+    }
   }
 
   consultarCatalogo() {
