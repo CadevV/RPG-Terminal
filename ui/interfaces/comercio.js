@@ -99,8 +99,8 @@ async function vender(input, npc) {
       }),
     );
 
-    const inventario = inventarioTotal.filter(
-      (el) => el.valorCompra - 0 === el.valorCompra,
+    const inventario = inventarioTotal.filter((el) =>
+      Number.isFinite(el.valorCompra),
     );
 
     console.log("Inventario");
@@ -109,11 +109,11 @@ async function vender(input, npc) {
         break;
       }
       console.log(
-        `[${produto.idLocal}] - ${produto.nome} | ${produto.valorCompra} Moedas`,
+        `[${produto.idLocal}] - ${produto.nome} | ${produto.valorCompra} Moedas | ${produto.quantidade}x`,
       );
     }
     if (inventario.length === 0) {
-        console.log("O Vendedor não compra nenhum item do seu inventario atual")
+      console.log("O Vendedor não compra nenhum item do seu inventario atual");
     }
     console.log("[0] - SAIR");
 

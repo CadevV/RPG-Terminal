@@ -1,4 +1,5 @@
 import { db } from "../database/connection.js";
+import { personActive, saveDatabase } from "./player.js";
 
 export const catalogo = db.prepare(`SELECT * FROM tbItem`).all();
 
@@ -124,16 +125,49 @@ export function excluirItem(idUsuario, idItem, quantidadeItem, equipado = 0) {
 export function alterarEquipamento(idUsuario, idItem, equipado) {
   if (![0, 1].includes(equipado)) return false;
 
+  const item = catalogo.find((el) => el.id === idItem);
+
+  if (!item) return false;
+
+  // Consumíveis
+  if (item.tipo === "pocao") {
+    if (equipado !== 1 || idUsuario !== personActive.id) return false;
+    if (personActive.vida <= 0) return false;
+    if (personActive.vida >= personActive.vidaMax) return false;
+
+    const vidaAnterior = personActive.vida;
+
+    db.exec("BEGIN");
+
+    try {
+      if (!excluirItem(idUsuario, idItem, 1)) {
+        db.exec("ROLLBACK");
+        return false;
+      }
+
+      personActive.vida = Math.min(
+        personActive.vida + item.bonusVida,
+        personActive.vidaMax,
+      );
+
+      saveDatabase();
+      db.exec("COMMIT");
+
+      return true;
+    } catch (erro) {
+      db.exec("ROLLBACK");
+      personActive.vida = vidaAnterior;
+
+      console.log(erro.message);
+      return false;
+    }
+  }
+
+  // Equipamentos convencionais
   const origem = 1 - equipado;
 
   if (equipado === 1) {
     const inventario = carregarInventario(idUsuario);
-
-    const item = inventario.find(
-      (item) => item.idItem === idItem && item.equipado === 0,
-    );
-
-    if (!item || item.tipo === "pocao") return false;
 
     const tipoOcupado = inventario.some(
       (i) => i.tipo === item.tipo && i.equipado === 1,
@@ -168,7 +202,9 @@ export function alterarEquipamento(idUsuario, idItem, equipado) {
 }
 
 export function calcularBonusEquipamentos(idUsuario) {
-  return db.prepare(`
+  return db
+    .prepare(
+      `
     SELECT
       COALESCE(SUM(tbItem.bonusDano * tbInventario.quantidade), 0) AS bonusDano,
       COALESCE(SUM(tbItem.bonusVida * tbInventario.quantidade), 0) AS bonusVida,
@@ -179,5 +215,7 @@ export function calcularBonusEquipamentos(idUsuario) {
     INNER JOIN tbItem ON tbInventario.idItem = tbItem.id
     WHERE tbInventario.idUsuario = ?
     AND tbInventario.equipado = 1
-  `).get(idUsuario);
+  `,
+    )
+    .get(idUsuario);
 }

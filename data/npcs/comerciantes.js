@@ -7,7 +7,7 @@ export const anaComerciante = new Comerciante("ana", [
     valorCompra: 70,
   },
   {
-    item: 1 /* Poção de cura baixa Qualidade */,
+    item: 1 /* Espada de madeira */,
     valorVenda: 10,
     valorCompra: 2,
   },

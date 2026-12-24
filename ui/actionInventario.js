@@ -8,7 +8,7 @@ export async function actionItem(input, item) {
 
   let action = [
     {
-      nome: "Equipar/Desequipar",
+      nome: item.tipo === "pocao" ? "Cosumir" :"Equipar/Desequipar",
       break: true,
       act: alterarEquipamento,
       params: [personActive.id, item.idItem, 1 - item.equipado],
