@@ -1,5 +1,5 @@
 import { catalogo, darItem, excluirItem } from "../inventario.js";
-import { personActive } from "../player.js";
+import { personActive, saveDatabase } from "../player.js";
 import { acresentarMoeda, removerMoeda } from "./economia.js";
 
 export class Comerciante {
@@ -28,6 +28,8 @@ export class Comerciante {
       return false;
     }
 
+    saveDatabase()
+
     return true;
   }
 
@@ -38,6 +40,8 @@ export class Comerciante {
     if (!excluirItem(personActive.id, idItem, 1)) return false;
 
     acresentarMoeda(valor.valorCompra, valor.valorCompra);
+
+    saveDatabase()
 
     return true;
   }
