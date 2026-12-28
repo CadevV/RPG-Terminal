@@ -3,13 +3,15 @@ import { alterarEquipamento, excluirItem } from "../game/inventario.js";
 import { atualizarAtributos, personActive } from "../game/player.js";
 import { exibirErro } from "./erro.js";
 import { limparTela } from "./limparTela.js";
+import { gerarExibirMenu } from "../components/box.js";
+import { Menu } from "../components/menu.js";
 
 export async function actionItem(input, item) {
   limparTela();
 
   let action = [
     {
-      nome: item.tipo === "pocao" ? "Consumir" :"Equipar/Desequipar",
+      nome: item.tipo === "pocao" ? "Consumir" : "Equipar/Desequipar",
       break: true,
       act: alterarEquipamento,
       params: [personActive.id, item.idItem, 1 - item.equipado],
@@ -20,22 +22,26 @@ export async function actionItem(input, item) {
       act: excluirItem,
       params: [personActive.id, item.idItem, 1, item.equipado],
     },
-    { nome: "Sair", break: true, act: () => true, params: [] },
   ];
   action = action.map((el, index) => ({ ...el, id: index + 1 }));
 
-  console.log()
-  console.log(chalk.whiteBright(`${item.nome} | Dano: ${item.bonusDano} | Defesa: ${item.bonusDefesa} | Vida Maxima: ${item.bonusVidaMax} | Velocidade: ${item.bonusVelocidade} | Cura: ${item.bonusVida}`));
-  console.log(chalk.gray(`Descrição: ${item.descricao}`))
-  console.log()
+  gerarExibirMenu("Item", [
+    chalk.whiteBright(
+      `${item.nome} | Dano: ${item.bonusDano} | Defesa: ${item.bonusDefesa} | Vida Maxima: ${item.bonusVidaMax} | Velocidade: ${item.bonusVelocidade} | Cura: ${item.bonusVida}`,
+    ),
+    chalk.gray(`Descrição: ${item.descricao}`),
+  ]);
+
+  const menuOptAction = new Menu("Opções", [...action])
+
   while (true) {
-    for (const ac of action) {
-      console.log(`[${ac.id}] - ${ac.nome}`);
+    menuOptAction.exibir()
+
+    const achar = await menuOptAction.selecionar(input)
+
+    if(achar?.id === 0){
+      break
     }
-
-    const selecionarAcao = await input.question("Selecione uma ação: ");
-
-    const achar = action.find((el) => el.id === Number(selecionarAcao));
 
     if (!achar) {
       exibirErro("Invalido", "Ação não existente");
