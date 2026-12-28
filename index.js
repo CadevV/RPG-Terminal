@@ -6,7 +6,7 @@ import { continuePerson } from "./ui/interfaces/continuePerson.js";
 import { menu } from "./ui/interfaces/menu.js";
 import { configs } from "./ui/interfaces/configs.js";
 import { narrativa } from "./ui/narrativaWindow.js";
-import { formatarOptions, gerarExibirMenu } from "./components/box.js";
+import { Menu } from "./components/menu.js";
 
 console.clear();
 
@@ -37,24 +37,20 @@ const opts = [
   { nome: "Configurações", func: configs, break: false, condicaoBreak: false },
 ].map((el, index) => ({ ...el, id: ++index }));
 
-opts.push({ nome: "Sair", id: 0 });
-
 while (true) {
-  const nomesTabela = formatarOptions(opts); // Retorna um array com strings
+  const inicioMenu = new Menu("INICIO", [...opts]);
 
-  gerarExibirMenu("INICIO", [...nomesTabela]);
+  inicioMenu.exibir();
 
-  const page = await input.question("Qual Pagina Deseja Acessar?: ");
+  const achar = await inicioMenu.selecionar(input);
 
-  if (page === "0") {
-    console.log("Saindo...");
-    process.exit(0);
+  if (!achar || !achar.func) {
+    console.log("Página inválida");
+    continue;
   }
 
-  const achar = opts.find((el) => el.id === Number(page));
-
   const result = await achar.func(input);
-  
+
   if (achar.break) {
     break;
   }
