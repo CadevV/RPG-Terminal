@@ -37,12 +37,17 @@ const opts = [
   { nome: "Configurações", func: configs, break: false, condicaoBreak: false },
 ].map((el, index) => ({ ...el, id: ++index }));
 
-while (true) {
-  const inicioMenu = new Menu("INICIO", [...opts]);
+const inicioMenu = new Menu("INICIO", [...opts]);
 
+while (true) {
   inicioMenu.exibir();
 
   const achar = await inicioMenu.selecionar(input);
+
+  if (achar.id === 0) {
+    console.log("Saindo...")
+    process.exit(0);
+  }
 
   if (!achar || !achar.func) {
     console.log("Página inválida");

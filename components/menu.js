@@ -14,7 +14,7 @@ export function formatarOptions(
 export class Menu {
   constructor(titulo, options = []) {
     this.titulo = titulo;
-    this.options = [...options, { nome: "Sair", id:"0" }];
+    this.options = [...options, { nome: "Sair", id: 0 }];
   }
 
   exibir() {
@@ -25,11 +25,6 @@ export class Menu {
 
   async selecionar(input) {
     const page = await input.question("Qual Pagina Deseja Acessar?: ");
-
-    if (page === "0") {
-      console.log("Saindo...");
-      process.exit(0);
-    }
 
     const achar = this.options.find((el) => el.id === Number(page));
 
