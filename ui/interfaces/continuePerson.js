@@ -4,6 +4,7 @@ import { carregarPersonagem, montarPersonagem } from "../../game/player.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
 import { exibirPlayer } from "../player.js";
+import { Menu } from "../../components/menu.js";
 
 export async function continuePerson(input) {
   const verify = db.prepare(
@@ -19,34 +20,40 @@ export async function continuePerson(input) {
     return false;
   }
 
-  const info = verify.all();
-  console.log("Saves");
+  let info = verify.all();
 
-  info.map((el) => console.log(`[${el.id}] - Nome: ${el.nome} | [${el.vida > 0 ? chalk.greenBright("vivo") : chalk.redBright("morto")}] | ${el.classe}`));
-  console.log("[-1] - SAIR");
+  info = info.map((el, index) => ({
+    ...el,
+    nomePadrao: el.nome,
+    idBanco: el.id,
+    id: index + 1,
+    nome: `Nome: ${el.nome} - [${el.vida > 0 ? chalk.greenBright("vivo") : chalk.redBright("morto")}] - ${el.classe}`,
+  }));
+
+  const menuSaves = new Menu("Saves", [...info]);
 
   while (true) {
-    const save = await input.question(
-      "Selecione um Save Para continuar ou Escolha Sair: ",
-    );
+    limparTela()
 
-    if (save == "-1") {
+    menuSaves.exibir()
+
+    const save = await menuSaves.selecionar(input)
+
+    if (save?.id == 0) {
       return false;
     }
 
-    const select = info.find((el) => el.id === Number(save));
-
-    if (select) {
+    if (save) {
       const classe = {
-        nome: select.classe,
-        life: select.vida,
-        lifeMax: select.vidaMax,
-        dmg: select.dano,
+        nome: save.classe,
+        life: save.vida,
+        lifeMax: save.vidaMax,
+        dmg: save.dano,
       };
 
-      limparTela()
-      carregarPersonagem(select)
-      exibirPlayer(select.nome, classe);
+      limparTela();
+      carregarPersonagem(save);
+      exibirPlayer(save.nome, classe);
       break;
     } else {
       exibirErro("Inexistente", "Save Nao encontrado");

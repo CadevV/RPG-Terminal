@@ -27,7 +27,7 @@ export async function actionItem(input, item) {
 
   gerarExibirMenu("Item", [
     chalk.whiteBright(
-      `${item.nome} | Dano: ${item.bonusDano} | Defesa: ${item.bonusDefesa} | Vida Maxima: ${item.bonusVidaMax} | Velocidade: ${item.bonusVelocidade} | Cura: ${item.bonusVida}`,
+      `${item.nomePadrao} | Dano: ${item.bonusDano} | Defesa: ${item.bonusDefesa} | Vida Maxima: ${item.bonusVidaMax} | Velocidade: ${item.bonusVelocidade} | Cura: ${item.bonusVida}`,
     ),
     chalk.gray(`Descrição: ${item.descricao}`),
   ]);

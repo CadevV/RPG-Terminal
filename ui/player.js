@@ -6,7 +6,7 @@ import { gerarExibirMenu } from "../components/box.js";
 
 export function exibirPlayer() {
   const infos = [
-    `Nome: ${personActive.nome}`,
+    `Nome: ${personActive.nomePadrao ?? personActive.nome}`,
     `Classe: ${personActive.classe}`,
     `Level: ${personActive.level}`,
     `xp: ${personActive.xp}/${verificarProximoLevel()}`,

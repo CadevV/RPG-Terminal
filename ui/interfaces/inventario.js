@@ -26,6 +26,8 @@ export async function inventario(input, personagem) {
   while (true) {
     const inv = carregarInventario(personagem.id).map((el, index) => ({
       ...el,
+      id: index + 1,
+      nomePadrao: el.nome,
       nome: `Nome: ${el.nome} | Raridade: ${corRaridade(el.raridade)} | quantidade: ${el.quantidade} ${el.tipo !== "pocao" ? `[${el.equipado == 1 ? "Equipado" : "Desequipado"}]` : ""} `,
     }));
 
