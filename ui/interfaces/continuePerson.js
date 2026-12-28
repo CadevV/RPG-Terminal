@@ -33,11 +33,11 @@ export async function continuePerson(input) {
   const menuSaves = new Menu("Saves", [...info]);
 
   while (true) {
-    limparTela()
+    limparTela();
 
-    menuSaves.exibir()
+    menuSaves.exibir();
 
-    const save = await menuSaves.selecionar(input)
+    const save = await menuSaves.selecionar(input);
 
     if (save?.id == 0) {
       return false;
@@ -52,7 +52,11 @@ export async function continuePerson(input) {
       };
 
       limparTela();
-      carregarPersonagem(save);
+      carregarPersonagem({
+        ...save,
+        id: save.idBanco,
+        nome: save.nomePadrao,
+      });
       exibirPlayer(save.nome, classe);
       break;
     } else {
