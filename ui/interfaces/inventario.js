@@ -3,6 +3,7 @@ import { carregarInventario } from "../../game/inventario.js";
 import { limparTela } from "../limparTela.js";
 import { exibirErro } from "../erro.js";
 import { actionItem } from "../actionInventario.js";
+import { Menu } from "../../components/menu.js";
 
 function corRaridade(raridade) {
   const cores = [
@@ -25,23 +26,19 @@ export async function inventario(input, personagem) {
   while (true) {
     const inv = carregarInventario(personagem.id).map((el, index) => ({
       ...el,
-      idLocal: index + 1,
+      nome: `Nome: ${el.nome} | Raridade: ${corRaridade(el.raridade)} | quantidade: ${el.quantidade} ${el.tipo !== "pocao" ? `[${el.equipado == 1 ? "Equipado" : "Desequipado"}]` : ""} `,
     }));
-    console.log(`${"=".repeat(30)}INVENTARIO${"=".repeat(30)}`);
 
-    for (const item of inv) {
-      console.log(
-        `[${item.idLocal}] - Nome: ${item.nome} | Raridade: ${corRaridade(item.raridade)} | quantidade: ${item.quantidade} ${item.tipo !== "pocao" ? `[${item.equipado == 1 ? "Equipado" : "Desequipado"}]` : ""} `,
-      );
-    }
-    console.log("[0] - SAIR");
-    const selecionarItem = await input.question("Selecione um item: ");
+    const menuInv = new Menu("INVENTARIO", [...inv]);
 
-    if (selecionarItem === "0") {
+    menuInv.exibir();
+
+    const achou = await menuInv.selecionar(input);
+
+    if (achou?.id === 0) {
       break;
     }
 
-    const achou = inv.find((el) => el.idLocal === Number(selecionarItem));
     if (achou) {
       await actionItem(input, achou);
     } else {

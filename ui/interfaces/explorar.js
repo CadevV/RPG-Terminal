@@ -2,47 +2,48 @@ import chalk from "chalk";
 import { locais, localActive, trocarLocalSub } from "../../game/explorar.js";
 import { exibirErro } from "../erro.js";
 import { limparTela } from "../limparTela.js";
+import { gerarExibirMenu } from "../../components/box.js";
+import { Menu } from "../../components/menu.js";
 
 export async function explorar(input) {
   while (true) {
-    limparTela();
-    console.log(`${"=".repeat(10)}Explorar${"=".repeat(10)}`);
-
-    console.log(`Local Geral: ${chalk.green(localActive.host)}`);
-    console.log(
+    const infos = [
+      `Local Geral: ${chalk.green(localActive.host)}`,
       `Sub Local: ${chalk.greenBright(localActive.subHost == "" ? "Nenhum" : localActive.subHost)}`,
-    );
-    console.log(chalk.gray(localActive.descricao))
+      chalk.gray(localActive.descricao),
+    ];
 
-    console.log();
+    limparTela();
 
-    console.log(`Locais Dentro de ${localActive.host}`);
+    gerarExibirMenu("Explorar", [...infos]);
+
     let lista = [];
     for (const local of locais) {
       if (local.nome === localActive.host) {
-        lista = local.cont.map((el, index) => ({ ...el, id: index + 1 }));
-        for (const sub of lista) {
-          if (sub.sub !== localActive.subHost) {
-            console.log(`[${sub.id}] - ${sub.sub}`);
-          }
-        }
+        lista = local.cont.map((el, index) => ({
+          ...el,
+          id: index + 1,
+          nome: el.sub === localActive.subHost ? `${el.sub} [${chalk.whiteBright('Você')}]` : el.sub,
+        }));
       }
     }
-    console.log("[0] - Sair");
+
+    const locaisExploraveis = new Menu(`Locais Dentro de ${localActive.host}`, [
+      ...lista,
+    ]);
+    locaisExploraveis.exibir();
 
     console.log();
-    const caminhada = await input.question("Caminhar até: ");
-    if (caminhada === "0") {
+    const caminhada = await locaisExploraveis.selecionar(input);
+    if (caminhada?.id === 0) {
       break;
     }
 
-    const caminhadaValida = lista.find((el) => el.id === Number(caminhada));
-
-    if (!caminhadaValida) {
+    if (!caminhada) {
       exibirErro("Invalido", "Local Invalido");
       continue;
     }
 
-    trocarLocalSub(caminhadaValida.sub);
+    trocarLocalSub(caminhada.sub);
   }
 }

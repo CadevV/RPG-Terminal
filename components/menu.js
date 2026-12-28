@@ -24,7 +24,7 @@ export class Menu {
   }
 
   async selecionar(input) {
-    const page = await input.question("Qual Pagina Deseja Acessar?: ");
+    const page = await input.question("Selecione uma opção: ");
 
     const achar = this.options.find((el) => el.id === Number(page));
 
