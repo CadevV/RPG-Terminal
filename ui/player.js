@@ -8,6 +8,7 @@ export function exibirPlayer() {
   const infos = [
     `Nome: ${personActive.nome}`,
     `Classe: ${personActive.classe}`,
+    `Level: ${personActive.level}`,
     `xp: ${personActive.xp}/${verificarProximoLevel()}`,
     `Moedas: ${personActive.moeda}`,
     `${"─".repeat(8)}Atributos Atuais${"─".repeat(8)}`,
@@ -18,5 +19,5 @@ export function exibirPlayer() {
     `Velocidade: ${personActive.velocidade}`,
   ];
 
-  gerarExibirMenu("FICHA PERSONAGEM", [...infos]);
+  gerarExibirMenu(chalk.blueBright("FICHA PERSONAGEM"), [...infos]);
 }

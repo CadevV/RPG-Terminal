@@ -1,11 +1,21 @@
+import { stripVTControlCharacters } from "node:util";
+
 export function gerarExibirMenu(
   titulo = "menu exemplo",
   linhas = ["exemplo", "exemplo2"],
 ) {
-  const largura = Math.max(titulo.length, ...linhas.map((el) => el.length)) + 2;
+  const tamanhoVisivel = (texto) =>
+    stripVTControlCharacters(texto).length;
+
+  const largura = Math.max(
+    tamanhoVisivel(titulo),
+    ...linhas.map(tamanhoVisivel)
+  ) + 2;
 
   const linha = "─".repeat(largura);
-  const formatar = (texto) => `│ ${texto.padEnd(largura - 2)} │`;
+
+  const formatar = (texto) =>
+    `│ ${texto}${" ".repeat(largura - 2 - tamanhoVisivel(texto))} │`;
 
   console.log(
     [
