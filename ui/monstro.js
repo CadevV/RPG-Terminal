@@ -1,21 +1,18 @@
 import chalk from "chalk";
 import { barra } from "../components/barraVida.js";
 import { condicaoFisica } from "../game/player.js";
+import { gerarExibirMenu } from "../components/box.js";
 
 export function exibirMonstro(monstro) {
-  console.log(
-    `${"=".repeat(10)}${chalk.red("INFOS MONSTRO")}${"=".repeat(10)}`,
-  );
-
-  console.log(`Nome: ${monstro.nome}`);
-  console.log(
+  const infos = [
+    `Nome: ${monstro.nome}`,
     `Vida: ${monstro.vida}/${monstro.vidaMax} ${barra(monstro.vida, monstro.vidaMax)}`,
-  );
-  console.log(`Condição: ${condicaoFisica(monstro.vida, monstro.vidaMax)}`);
-  console.log(`Dano: ${monstro.dano}`);
-  console.log(`Velocidade: ${monstro.velocidade}`);
-  console.log("Descrição:")
-  console.log(monstro.desc)
+    `Condição: ${condicaoFisica(monstro.vida, monstro.vidaMax)}`,
+    `Dano: ${monstro.dano}`,
+    `Velocidade: ${monstro.velocidade}`,
+    "Descrição:",
+    monstro.desc
+  ];
 
-  console.log(`${"=".repeat(33)}`);
+  gerarExibirMenu(chalk.red("INFOS MONSTRO"), [...infos])
 }

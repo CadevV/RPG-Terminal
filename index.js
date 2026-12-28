@@ -44,7 +44,7 @@ while (true) {
 
   const achar = await inicioMenu.selecionar(input);
 
-  if (achar.id === 0) {
+  if (achar?.id === 0) {
     console.log("Saindo...")
     process.exit(0);
   }
