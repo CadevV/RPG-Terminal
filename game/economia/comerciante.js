@@ -10,7 +10,7 @@ export class Comerciante {
     /* 
         Entrada Esperada:
         new comerciantes("fulano", [{item: 4, valorVenda: 30, valorCompra: 15}])
-        */
+    */
   }
 
   vender(idItem) {

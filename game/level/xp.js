@@ -1,7 +1,7 @@
 import { personActive } from "../player.js";
 
 export function verificarProximoLevel() {
-  const proximoLevel = (personActive.level + 50 * personActive.level) * 2;
+  const proximoLevel = (personActive.level + 50 * personActive.level) * 2; // regra de xp por nivel
 
   return proximoLevel;
 }

@@ -6,6 +6,7 @@ import { continuePerson } from "./ui/interfaces/continuePerson.js";
 import { menu } from "./ui/interfaces/menu.js";
 import { configs } from "./ui/interfaces/configs.js";
 import { narrativa } from "./ui/narrativaWindow.js";
+import { formatarOptions, gerarExibirMenu } from "./components/box.js";
 
 console.clear();
 
@@ -20,36 +21,46 @@ await narrativa(input, [
   "Mate, roube, conquiste, sobreviva seu limite é você",
 ]);
 
-while (true) {
-  console.log(`${`=`.repeat(10)} INICIO ${`=`.repeat(10)} `);
+const opts = [
+  {
+    nome: "Criar Personagem",
+    func: createPerson,
+    break: true,
+    condicaoBreak: false,
+  },
+  {
+    nome: "Continuar Campanha",
+    func: continuePerson,
+    break: false,
+    condicaoBreak: true,
+  },
+  { nome: "Configurações", func: configs, break: false, condicaoBreak: false },
+].map((el, index) => ({ ...el, id: ++index }));
 
-  console.log("[1] - Criar Personagem");
-  console.log("[2] - Continuar Campanha");
-  console.log("[3] - Configurações");
-  console.log("[4] - Sair");
+opts.push({ nome: "Sair", id: 0 });
+
+while (true) {
+  const nomesTabela = formatarOptions(opts); // Retorna um array com strings
+
+  gerarExibirMenu("INICIO", [...nomesTabela]);
+
   const page = await input.question("Qual Pagina Deseja Acessar?: ");
 
-  console.log(`${`=`.repeat(28)}`);
-
-  //gambiarra preguiça de refatorar
-  if (page === "1") {
-    console.log("Entrando...");
-    await createPerson(input);
-    break;
-  } else if (page === "2") {
-    console.log("Entrando...");
-    const result = await continuePerson(input);
-    if (result) {
-      break;
-    }
-  } else if (page === "3") {
-    console.log("Entrando...");
-    await configs(input);
-  } else if (page == "4") {
+  if (page === "0") {
     console.log("Saindo...");
     process.exit(0);
-  } else {
-    console.log("Pagina Invalida");
+  }
+
+  const achar = opts.find((el) => el.id === Number(page));
+
+  const result = await achar.func(input);
+  
+  if (achar.break) {
+    break;
+  }
+
+  if (achar.condicaoBreak && result) {
+    break;
   }
 }
 
