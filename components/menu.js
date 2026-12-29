@@ -26,6 +26,10 @@ export class Menu {
   async selecionar(input) {
     const page = await input.question("Selecione uma opção: ");
 
+    if(!Number.isFinite(Number(page)) || page !== " "){
+      return false
+    }
+
     const achar = this.options.find((el) => el.id === Number(page));
 
     return achar;
